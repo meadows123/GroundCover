@@ -439,7 +439,7 @@ const HomePage = () => {
   }, [state]);
 
   return (
-  <div className="font-['Inter',system-ui,sans-serif] text-[#1E1F14] bg-white leading-[1.55] text-[17px]">
+  <div className="pt-16 font-['Inter',system-ui,sans-serif] text-[#1E1F14] bg-white leading-[1.55] text-[17px]">
 
     {/* Hero */}
     <section id="top" className="bg-white">
@@ -535,7 +535,7 @@ const HomePage = () => {
     </section>
 
     {/* Services */}
-    <section id="services" className="max-w-[1200px] mx-auto px-6 pt-16 pb-[88px] scroll-mt-4">
+    <section id="services" className="max-w-[1200px] mx-auto px-6 pt-16 pb-[88px] scroll-mt-20">
       <Eyebrow>Services</Eyebrow>
       <h2 className="m-0 mb-9 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">What we do</h2>
       <div className="flex flex-col gap-[18px]">
@@ -558,7 +558,7 @@ const HomePage = () => {
     </section>
 
     {/* Our work */}
-    <section id="work" className="bg-[#FDFBF3] border-y border-[#EBE5CD] scroll-mt-4">
+    <section id="work" className="bg-[#FDFBF3] border-y border-[#EBE5CD] scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-6 py-[88px]">
         <Eyebrow>Our work</Eyebrow>
         <h2 className="m-0 mb-3 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">
@@ -606,7 +606,7 @@ const HomePage = () => {
     </section>
 
     {/* Standards */}
-    <section id="standards" className="max-w-[1200px] mx-auto px-6 py-[88px] scroll-mt-4">
+    <section id="standards" className="max-w-[1200px] mx-auto px-6 py-[88px] scroll-mt-20">
       <Eyebrow>Our standards</Eyebrow>
       <h2 className="m-0 mb-3 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">Safe, reliable and easy to deal with</h2>
       <p className="m-0 mb-9 max-w-[680px] text-[#55554C]">
@@ -669,8 +669,8 @@ const HomePage = () => {
     </section>
 
     {/* Contact */}
-    <section id="contact" className="bg-[#353D1C] text-white relative overflow-hidden scroll-mt-4">
-      <div className="max-w-[1200px] mx-auto px-6 pt-[88px] pb-40 flex flex-wrap gap-7">
+    <section id="contact" className="bg-[#353D1C] text-white relative overflow-hidden scroll-mt-20">
+      <div className="max-w-[1200px] mx-auto px-6 pt-[88px] pb-[88px] flex flex-wrap gap-7">
         <div className="basis-full flex flex-wrap justify-between gap-6 items-start">
           <div className="flex-[1_1_520px] min-w-0 flex flex-col gap-3">
             <Eyebrow light>Get in touch</Eyebrow>
@@ -706,7 +706,6 @@ const HomePage = () => {
 
         <EnquiryForm />
       </div>
-      <Wave height={140} className="absolute left-0 bottom-0 h-[140px]" />
     </section>
 
   </div>

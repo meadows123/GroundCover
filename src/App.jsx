@@ -5,8 +5,8 @@ import HomePage from '@/pages/HomePage';
 import GalleryPage from '@/pages/GalleryPage';
 import AboutPage from '@/pages/AboutPage';
 import SurveyPage from '@/pages/SurveyPage';
-import SiteHeader from '@/components/SiteHeader';
-import SiteFooter from '@/components/SiteFooter';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 import ContactForm from '@/components/ContactForm';
 
@@ -67,8 +67,8 @@ function App() {
     <ErrorBoundary>
       <RouterComponent>
         <ScrollToTop />
-        <div className="min-h-screen bg-white">
-          <SiteHeader />
+        <div className="min-h-screen bg-[#F5F5EB]">
+          <Navigation />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/gallery" element={<GalleryPage />} />
@@ -76,7 +76,7 @@ function App() {
             <Route path="/survey" element={<SurveyPage />} />
             <Route path="/contact" element={<ContactForm />} />
           </Routes>
-          <SiteFooter />
+          <Footer />
           <Toaster />
         </div>
       </RouterComponent>

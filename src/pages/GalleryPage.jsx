@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import PageHero from '@/components/PageHero';
 import { motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Eye, ArrowRight, Sparkles, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -204,11 +203,44 @@ const GalleryPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="pt-16 min-h-screen bg-gradient-to-br from-gray-50 to-white">
       {/* Hero Header */}
-      <PageHero eyebrow="Gallery" title="Our work">
-        Explore our portfolio of landscape transformations
-      </PageHero>
+      <section className="relative py-32 bg-gradient-to-br from-[#5B8B6B] via-[#7A5E3A] to-[#5B8B6B] text-white overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1187.jpeg')] bg-cover bg-center opacity-20"></div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="mb-8"
+          >
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 mb-6">
+                              <Sparkles className="w-5 h-5 text-[#fedd55]" />
+              <span className="text-sm font-medium">Premium Portfolio</span>
+            </div>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+            className="text-6xl md:text-8xl font-bold mb-8 leading-tight"
+          >
+            <span className="text-[#fedd55]">
+              Our Work
+            </span>
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+            className="text-xl md:text-2xl mb-12 text-gray-200 font-light max-w-4xl mx-auto leading-relaxed"
+          >
+            Explore our portfolio of stunning landscape transformations
+          </motion.p>
+        </div>
+      </section>
 
       {/* Featured Before & After Projects */}
       <section className="py-24 bg-white">
@@ -220,10 +252,10 @@ const GalleryPage = () => {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <h2 className="text-[34px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C] mb-6">
+            <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-6">
               Transformation Stories
             </h2>
-            <p className="text-xl text-[#55554C] max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-[#7A5E3A] max-w-3xl mx-auto leading-relaxed">
               Witness the remarkable transformations that showcase our expertise and vision
             </p>
           </motion.div>
@@ -243,11 +275,11 @@ const GalleryPage = () => {
                     beforeImage={project.beforeImage}
                     afterImage={project.afterImage}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#353D1C]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#5B8B6B]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
                 <div className="p-8">
-                  <h3 className="text-[22px] font-bold tracking-[-0.02em] text-[#353D1C] mb-3">{project.title}</h3>
-                  <p className="text-[#55554C] leading-relaxed">{project.description}</p>
+                  <h3 className="text-2xl font-bold text-[#5B8B6B] mb-3">{project.title}</h3>
+                  <p className="text-[#7A5E3A] leading-relaxed">{project.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -256,7 +288,7 @@ const GalleryPage = () => {
       </section>
 
       {/* Portfolio Gallery */}
-      <section className="py-24 bg-[#FDFBF3]">
+      <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -265,10 +297,10 @@ const GalleryPage = () => {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <h2 className="text-[34px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C] mb-6">
+            <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-6">
               Portfolio Gallery
             </h2>
-            <p className="text-xl text-[#55554C] max-w-3xl mx-auto leading-relaxed mb-12">
+            <p className="text-xl text-[#7A5E3A] max-w-3xl mx-auto leading-relaxed mb-12">
               Discover our complete collection of landscape projects
             </p>
 
@@ -280,8 +312,8 @@ const GalleryPage = () => {
                   onClick={() => setActiveFilter(filter)}
                   className={`px-8 py-4 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 ${
                     activeFilter === filter
-                      ? 'bg-[#353D1C] text-white shadow-xl'
-                      : 'bg-white text-[#353D1C] hover:bg-gray-50 border border-gray-200 shadow-lg'
+                      ? 'bg-[#5B8B6B] text-white shadow-xl'
+                      : 'bg-white text-[#5B8B6B] hover:bg-gray-50 border border-gray-200 shadow-lg'
                   }`}
                 >
                   {filter}
@@ -373,7 +405,7 @@ const GalleryPage = () => {
       </section>
 
       {/* Contact CTA */}
-              <section className="py-24 bg-[#353D1C] relative overflow-hidden">
+              <section className="py-24 bg-gradient-to-br from-[#5B8B6B] to-[#7A5E3A] relative overflow-hidden">
                         <div className="absolute inset-0 bg-[url('/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_7853.jpeg')] bg-cover bg-center opacity-10"></div>
         <div className="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -382,8 +414,8 @@ const GalleryPage = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-                            <Leaf className="w-16 h-16 text-[#FFDD55] mx-auto mb-6" />
-                <h2 className="text-[34px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#FFDD55] mb-8">
+                            <Leaf className="w-16 h-16 text-[#fedd55] mx-auto mb-6" />
+                <h2 className="text-5xl md:text-6xl font-bold text-[#fedd55] mb-8">
               Ready for Your Transformation?
             </h2>
             <p className="text-xl text-white mb-12 max-w-2xl mx-auto leading-relaxed">
@@ -392,7 +424,7 @@ const GalleryPage = () => {
             
             <Button 
               size="lg" 
-              className="bg-white text-[#55554C] hover:bg-gray-100 font-bold px-12 py-6 text-lg rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300"
+              className="bg-white text-[#7A5E3A] hover:bg-gray-100 font-bold px-12 py-6 text-lg rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300"
             >
               Start Your Project
               <ArrowRight className="ml-3 w-6 h-6" />
@@ -441,7 +473,7 @@ const GalleryPage = () => {
               <h3 className="text-2xl font-bold mb-2 text-white">{selectedImage.title}</h3>
               <p className="text-white mb-2">{selectedImage.description}</p>
               <div className="flex items-center justify-between">
-                                  <span className="text-[#FFDD55] font-medium">{selectedImage.category}</span>
+                                  <span className="text-[#fedd55] font-medium">{selectedImage.category}</span>
                 <span className="text-gray-200">{selectedImage.location}</span>
               </div>
             </div>
