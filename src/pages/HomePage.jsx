@@ -585,7 +585,15 @@ const HomePage = () => {
           <WorkCard
             kicker="Long-term contracts · Monmouthshire"
             title="Floral displays for two town councils"
-            media={<Placeholder className="h-[260px]">[PHOTO: Chepstow or Magor with Undy floral displays]</Placeholder>}
+            media={
+              // TEMPORARY photo: replace with a Chepstow / Magor with Undy floral display shot
+              <img
+                src="/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1785.jpg"
+                alt="Planters with ornamental grasses maintained by Ground Cover"
+                loading="lazy"
+                className="w-full h-[260px] object-cover block"
+              />
+            }
           >
             Long-term contracts to plant and look after the town floral displays for Chepstow Town Council and Magor with
             Undy Town Council.
@@ -596,7 +604,15 @@ const HomePage = () => {
           <WorkCard
             kicker="Private client · Clifton, Bristol"
             title="Front and rear landscaping in Clifton"
-            media={<Placeholder className="h-[260px]">[PHOTO: Clifton landscaping project]</Placeholder>}
+            media={
+              // TEMPORARY photo: replace with a Clifton landscaping project shot
+              <img
+                src="/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_7853.jpeg"
+                alt="Patio with planted containers by Ground Cover"
+                loading="lazy"
+                className="w-full h-[260px] object-cover block"
+              />
+            }
           >
             Stone walling, planting, lighting, ironmongery and a resin-bound driveway, with specialist trades coordinated by
             Ground Cover.
