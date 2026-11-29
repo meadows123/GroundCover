@@ -1,12 +1,12 @@
 import React from 'react';
-import { BrowserRouter as Router, HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, HashRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
 import HomePage from '@/pages/HomePage';
 import GalleryPage from '@/pages/GalleryPage';
 import AboutPage from '@/pages/AboutPage';
 import SurveyPage from '@/pages/SurveyPage';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import ScrollToTop from '@/components/ScrollToTop';
 import ContactForm from '@/components/ContactForm';
 
@@ -55,12 +55,6 @@ class ErrorBoundary extends React.Component {
   }
 }
 
-// The home page has its own header and footer, so the shared ones are hidden there.
-function SiteChrome({ component: Component }) {
-  const { pathname } = useLocation();
-  return pathname === '/' ? null : <Component />;
-}
-
 function App() {
   // Use HashRouter if your hosting doesn't support SPA routing
   // Change this to HashRouter if you're still getting 404 errors
@@ -73,8 +67,8 @@ function App() {
     <ErrorBoundary>
       <RouterComponent>
         <ScrollToTop />
-        <div className="min-h-screen bg-[#F5F5EB]">
-          <SiteChrome component={Navigation} />
+        <div className="min-h-screen bg-white">
+          <SiteHeader />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/gallery" element={<GalleryPage />} />
@@ -82,7 +76,7 @@ function App() {
             <Route path="/survey" element={<SurveyPage />} />
             <Route path="/contact" element={<ContactForm />} />
           </Routes>
-          <SiteChrome component={Footer} />
+          <SiteFooter />
           <Toaster />
         </div>
       </RouterComponent>

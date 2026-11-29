@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { emailjsConfig } from '@/lib/emailjs-config';
 import { useToast } from '@/components/ui/use-toast';
+import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 
 const IMG = '/images/home';
 const PHONE_DISPLAY = '07510 359770';
@@ -239,6 +240,64 @@ const workTypes = [
   'Business or commercial site',
 ];
 
+// Same before/after pairs as the Gallery page.
+const transformations = [
+  {
+    title: 'Elegant Chapel Revival',
+    before: 'before.jpg',
+    after: 'after.jpg',
+    text: "We revitalised the chapel's flower beds with structured borders, fresh soil and seasonal planting.",
+  },
+  {
+    title: 'Planting Redefined',
+    before: 'before1.JPG',
+    after: 'after1.JPG',
+    text: 'What was once overgrown and uneven is now a balanced mix of greenery and flowering structure.',
+  },
+  {
+    title: 'A Tidy Finish',
+    before: 'before2.jpg',
+    after: 'after2.jpg',
+    text: 'We reshaped and pruned this unruly bush into a defined, well-maintained feature.',
+  },
+];
+
+const BeforeAfterCard = () => {
+  const [active, setActive] = useState(0);
+  const t = transformations[active];
+  const dir = '/images/wetransfer_img_6702-jpeg_2025-07-01_0636';
+  return (
+    <article className="flex-[1_1_520px] min-w-0 bg-white border border-[#EBE5CD] rounded-[20px] overflow-hidden flex flex-col">
+      <div className="[&_.before-after-slider]:rounded-none [&_.before-after-slider]:shadow-none [&_.before-after-container]:h-[260px] cursor-ew-resize">
+        <BeforeAfterSlider key={t.title} beforeImage={`${dir}/${t.before}`} afterImage={`${dir}/${t.after}`} />
+      </div>
+      <div className="p-6 flex flex-col gap-2">
+        <p className="m-0 text-[13px] font-bold tracking-[0.1em] uppercase text-[#9A6510]">Before &amp; after · Drag to compare</p>
+        <h3 className="m-0 text-[22px] font-bold tracking-[-0.02em] text-[#353D1C]">{t.title}</h3>
+        <p className="m-0 text-[#55554C]">{t.text}</p>
+        <div className="flex flex-wrap gap-2 mt-2" role="tablist" aria-label="Before and after projects">
+          {transformations.map((p, i) => (
+            <button
+              key={p.title}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              onClick={() => setActive(i)}
+              className={`px-3.5 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                i === active
+                  ? 'bg-[#353D1C] text-white border-[#353D1C]'
+                  : 'bg-[#FDFBF3] text-[#353D1C] border-[#EBE5CD] hover:border-[#5C6A26]'
+              }`}
+            >
+              {p.title}
+            </button>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+};
+
 const Placeholder = ({ children, className = '' }) => (
   <div className={`bg-[#F4EFDC] flex items-center justify-center text-[#55554C] text-[15px] text-center p-4 box-border ${className}`}>
     {children}
@@ -370,39 +429,17 @@ const EnquiryForm = () => {
   );
 };
 
-const navLink = 'no-underline text-[#353D1C] hover:text-[#5C6A26]';
+const HomePage = () => {
+  const { state } = useLocation();
+  useEffect(() => {
+    if (state?.scrollTo) {
+      const t = setTimeout(() => document.getElementById(state.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      return () => clearTimeout(t);
+    }
+  }, [state]);
 
-const HomePage = () => (
+  return (
   <div className="font-['Inter',system-ui,sans-serif] text-[#1E1F14] bg-white leading-[1.55] text-[17px]">
-    <Wave top height={90} className="h-20 bg-white" />
-
-    <header className="bg-white border-b border-[#EBE5CD]">
-      <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <a href="#top" onClick={scrollTo('top')} className="flex items-center gap-3.5 no-underline text-[#1E1F14]">
-          <img src={`${IMG}/gc-logo.png`} alt="Ground Cover logo" className="w-[60px] h-[60px] block" />
-          <span className="flex flex-col gap-0.5">
-            <span className="font-bold text-lg tracking-[-0.01em]">Ground Cover Garden Care Ltd</span>
-            <span className="text-xs tracking-[0.14em] uppercase text-[#55554C]">Landscaping · Grounds maintenance</span>
-          </span>
-        </a>
-        <nav aria-label="Main" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px] font-medium">
-          <a href="#services" onClick={scrollTo('services')} className={navLink}>Services</a>
-          <a href="#work" onClick={scrollTo('work')} className={navLink}>Our work</a>
-          <a href="#standards" onClick={scrollTo('standards')} className={navLink}>Our standards</a>
-          <Link to="/gallery" className={navLink}>Gallery</Link>
-          <Link to="/about" className={navLink}>About</Link>
-          <a href="#contact" onClick={scrollTo('contact')} className={navLink}>Contact</a>
-          <a href={PHONE_TEL} className={`${navLink} font-semibold`}>{PHONE_DISPLAY}</a>
-          <a
-            href="#contact"
-            onClick={scrollTo('contact')}
-            className="no-underline bg-[#353D1C] hover:bg-[#4A5427] text-white px-5 py-3 rounded-[10px] font-semibold min-h-[44px] box-border inline-flex items-center transition-colors"
-          >
-            Get a quote
-          </a>
-        </nav>
-      </div>
-    </header>
 
     {/* Hero */}
     <section id="top" className="bg-white">
@@ -554,18 +591,7 @@ const HomePage = () => (
             Undy Town Council.
           </WorkCard>
 
-          <WorkCard
-            kicker="Landscaping project · Backwell, North Somerset"
-            title="Full garden landscaping, completed in 9 days"
-            media={
-              <div className="flex gap-0.5 h-[260px]">
-                <Placeholder className="flex-1">[BEFORE]</Placeholder>
-                <Placeholder className="flex-1">[AFTER]</Placeholder>
-              </div>
-            }
-          >
-            [One or two lines on what was built: e.g. patio, planting, turf, fencing.]
-          </WorkCard>
+          <BeforeAfterCard />
 
           <WorkCard
             kicker="Private client · Clifton, Bristol"
@@ -608,7 +634,25 @@ const HomePage = () => (
     {/* About */}
     <section className="bg-[#FDFBF3] border-t border-[#EBE5CD]">
       <div className="max-w-[1200px] mx-auto px-6 py-[88px] flex flex-wrap gap-12 items-center">
-        <Placeholder className="flex-[1_1_380px] min-w-0 h-80 rounded-[20px]">[PHOTO: Dave and Jack on site]</Placeholder>
+        <div className="flex-[1_1_380px] min-w-0 grid grid-cols-2 gap-3">
+          {[
+            { src: 'Dave.jpg', name: 'David Jones', alt: 'David Jones, director of Ground Cover' },
+            { src: 'Jack.jpg', name: 'Jack Fleming', alt: 'Jack Fleming, director of Ground Cover' },
+          ].map((p) => (
+            <figure key={p.name} className="m-0 flex flex-col gap-2">
+              <img
+                src={`/images/wetransfer_img_6702-jpeg_2025-07-01_0636/${p.src}`}
+                alt={p.alt}
+                loading="lazy"
+                className="w-full h-[300px] md:h-[360px] object-cover object-top rounded-[20px] block"
+              />
+              <figcaption className="text-sm font-semibold text-[#353D1C]">
+                {p.name}
+                <span className="block font-normal text-[#55554C]">Director</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <div className="flex-[1_1_480px] min-w-0 flex flex-col gap-4">
           <Eyebrow>About us</Eyebrow>
           <h2 className="m-0 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">Run by the people who do the work</h2>
@@ -665,22 +709,8 @@ const HomePage = () => (
       <Wave height={140} className="absolute left-0 bottom-0 h-[140px]" />
     </section>
 
-    <footer className="bg-[#6F7D30] text-white text-sm">
-      <div className="max-w-[1200px] mx-auto px-6 pt-2 pb-6 flex flex-wrap justify-between items-center gap-4">
-        <span className="flex items-center gap-2.5">
-          <img src={`${IMG}/gc-logo.png`} alt="" className="w-7 h-7 block" />
-          <span>
-            <strong>Ground Cover Garden Care Ltd</strong> · Registered in England &amp; Wales
-          </span>
-        </span>
-        <span className="flex flex-wrap gap-x-4 gap-y-1">
-          <span>Chepstow · Bristol · South Wales · South West</span>
-          <Link to="/survey" className="text-white underline-offset-2 hover:underline">Customer survey</Link>
-        </span>
-      </div>
-      <div className="h-3 bg-[#FFCC00]" />
-    </footer>
   </div>
-);
+  );
+};
 
 export default HomePage;

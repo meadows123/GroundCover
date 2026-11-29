@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PageHero from '@/components/PageHero';
 import { motion } from 'framer-motion';
 import { Star, MessageSquare, Send, Phone, Mail, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -159,9 +160,9 @@ const SurveyPage = () => {
             key={star}
             className={`${size} ${
               star <= rating 
-                ? 'text-[#fedd55] fill-[#fedd55]' 
+                ? 'text-[#FFDD55] fill-[#FFDD55]' 
                 : 'text-gray-300'
-            } cursor-pointer hover:text-[#fedd55] transition-colors`}
+            } cursor-pointer hover:text-[#FFDD55] transition-colors`}
             onClick={() => handleStarClick(category, star)}
           />
         ))}
@@ -170,91 +171,58 @@ const SurveyPage = () => {
   };
 
   return (
-    <div className="pt-16 min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-white">
       {/* Hero Header */}
-      <section className="relative py-32 bg-gradient-to-br from-[#5B8B6B] via-[#7A5E3A] to-[#5B8B6B] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0488.jpeg')] bg-cover bg-center opacity-20"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="mb-8"
-          >
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 mb-6">
-              <MessageSquare className="w-5 h-5 text-[#fedd55]" />
-              <span className="text-sm font-medium text-[#fedd55]">Customer Feedback Survey</span>
-            </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 leading-tight"
-          >
-            <span className="text-[#fedd55]">
-              Share Your Experience
-            </span>
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-            className="text-xl md:text-2xl mb-12 text-gray-200 font-light max-w-4xl mx-auto leading-relaxed"
-          >
-            Your feedback helps us continue to provide exceptional landscaping services
-          </motion.p>
-        </div>
-      </section>
+      <PageHero eyebrow="Customer feedback" title="Share your experience">
+        Your feedback helps us continue to provide exceptional landscaping services
+      </PageHero>
 
       {/* Survey Form */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
             <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#5B8B6B] mb-4">Customer Satisfaction Survey</h2>
-              <p className="text-lg text-[#7A5E3A]">Help us improve our services by sharing your honest feedback</p>
+              <h2 className="text-[34px] md:text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C] mb-4">Customer Satisfaction Survey</h2>
+              <p className="text-lg text-[#55554C]">Help us improve our services by sharing your honest feedback</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Personal Information */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-[#5B8B6B] mb-2">Your Name *</label>
+                  <label className="block text-sm font-semibold text-[#353D1C] mb-2">Your Name *</label>
                   <input
                     type="text"
                     name="name"
                     value={surveyData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#fedd55] transition-all text-[#5B8B6B]"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FFDD55] transition-all text-[#353D1C]"
                     placeholder="Enter your full name"
                   />
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-semibold text-[#5B8B6B] mb-2">Email Address *</label>
+                  <label className="block text-sm font-semibold text-[#353D1C] mb-2">Email Address *</label>
                   <input
                     type="email"
                     name="email"
                     value={surveyData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#fedd55] transition-all text-[#5B8B6B]"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FFDD55] transition-all text-[#353D1C]"
                     placeholder="your.email@example.com"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-[#5B8B6B] mb-2">Project Type</label>
+                <label className="block text-sm font-semibold text-[#353D1C] mb-2">Project Type</label>
                 <select
                   name="projectType"
                   value={surveyData.projectType}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#fedd55] transition-all text-[#5B8B6B]"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FFDD55] transition-all text-[#353D1C]"
                 >
                   <option value="">Select your project type</option>
                   {projectTypes.map((type) => (
@@ -265,35 +233,35 @@ const SurveyPage = () => {
 
               {/* Ratings */}
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-[#5B8B6B] border-b border-gray-200 pb-2">Rate Your Experience</h3>
+                <h3 className="text-[22px] font-bold tracking-[-0.02em] text-[#353D1C] border-b border-gray-200 pb-2">Rate Your Experience</h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="bg-gray-50 p-6 rounded-2xl">
-                    <h4 className="font-semibold text-[#5B8B6B] mb-3">Service Quality</h4>
+                    <h4 className="font-semibold text-[#353D1C] mb-3">Service Quality</h4>
                     {renderStars(surveyData.serviceRating, 'serviceRating')}
                   </div>
 
                   <div className="bg-gray-50 p-6 rounded-2xl">
-                    <h4 className="font-semibold text-[#5B8B6B] mb-3">Work Quality</h4>
+                    <h4 className="font-semibold text-[#353D1C] mb-3">Work Quality</h4>
                     {renderStars(surveyData.qualityRating, 'qualityRating')}
                   </div>
 
                   <div className="bg-gray-50 p-6 rounded-2xl">
-                    <h4 className="font-semibold text-[#5B8B6B] mb-3">Communication</h4>
+                    <h4 className="font-semibold text-[#353D1C] mb-3">Communication</h4>
                     {renderStars(surveyData.communicationRating, 'communicationRating')}
                   </div>
 
                   <div className="bg-gray-50 p-6 rounded-2xl">
-                    <h4 className="font-semibold text-[#5B8B6B] mb-3">Value for Money</h4>
+                    <h4 className="font-semibold text-[#353D1C] mb-3">Value for Money</h4>
                     {renderStars(surveyData.valueRating, 'valueRating')}
                   </div>
                 </div>
 
-                <div className="bg-[#5B8B6B]/5 p-8 rounded-2xl border-2 border-[#5B8B6B]/20">
-                  <h4 className="font-bold text-[#5B8B6B] mb-4 text-xl">Overall Rating *</h4>
+                <div className="bg-[#353D1C]/5 p-8 rounded-2xl border-2 border-[#353D1C]/20">
+                  <h4 className="font-bold text-[#353D1C] mb-4 text-xl">Overall Rating *</h4>
                   <div className="flex items-center gap-4">
                     {renderStars(surveyData.overallRating, 'overallRating', 'w-8 h-8')}
-                    <span className="text-lg font-medium text-[#5B8B6B]">
+                    <span className="text-lg font-medium text-[#353D1C]">
                       ({surveyData.overallRating > 0 ? `${surveyData.overallRating} star${surveyData.overallRating !== 1 ? 's' : ''}` : 'Required'})
                     </span>
                   </div>
@@ -302,35 +270,35 @@ const SurveyPage = () => {
 
               {/* Text Feedback */}
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-[#5B8B6B] border-b border-gray-200 pb-2">Your Detailed Feedback</h3>
+                <h3 className="text-[22px] font-bold tracking-[-0.02em] text-[#353D1C] border-b border-gray-200 pb-2">Your Detailed Feedback</h3>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#5B8B6B] mb-2">Detailed Review of Your Experience *</label>
+                  <label className="block text-sm font-semibold text-[#353D1C] mb-2">Detailed Review of Your Experience *</label>
                   <textarea
                     name="detailedReview"
                     value={surveyData.detailedReview}
                     onChange={handleInputChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#fedd55] transition-all resize-none text-[#5B8B6B]"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FFDD55] transition-all resize-none text-[#353D1C]"
                     placeholder="Please share your complete experience with GroundCover - from initial contact to project completion..."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#5B8B6B] mb-2">What did you like best about our service?</label>
+                  <label className="block text-sm font-semibold text-[#353D1C] mb-2">What did you like best about our service?</label>
                   <textarea
                     name="bestAspects"
                     value={surveyData.bestAspects}
                     onChange={handleInputChange}
                     rows={3}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#fedd55] transition-all resize-none text-[#5B8B6B]"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FFDD55] transition-all resize-none text-[#353D1C]"
                     placeholder="Tell us what impressed you most..."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#5B8B6B] mb-3">Would you recommend GroundCover to others?</label>
+                  <label className="block text-sm font-semibold text-[#353D1C] mb-3">Would you recommend GroundCover to others?</label>
                   <div className="flex flex-wrap gap-3">
                     {['Definitely', 'Probably', 'Maybe', 'Probably Not', 'Definitely Not'].map((option) => (
                       <label key={option} className="flex items-center">
@@ -340,9 +308,9 @@ const SurveyPage = () => {
                           value={option}
                           checked={surveyData.wouldRecommend === option}
                           onChange={handleInputChange}
-                          className="mr-2 text-[#fedd55] focus:ring-[#fedd55]"
+                          className="mr-2 text-[#FFDD55] focus:ring-[#FFDD55]"
                         />
-                        <span className="text-[#7A5E3A]">{option}</span>
+                        <span className="text-[#55554C]">{option}</span>
                       </label>
                     ))}
                   </div>
@@ -352,7 +320,7 @@ const SurveyPage = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#fedd55] hover:bg-[#fedd55] text-black font-semibold py-4 text-lg rounded-xl shadow-xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50"
+                className="w-full bg-[#FFDD55] hover:bg-[#FFDD55] text-black font-semibold py-4 text-lg rounded-xl shadow-xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <div className="flex items-center justify-center gap-3">
