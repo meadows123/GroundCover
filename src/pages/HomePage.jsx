@@ -1,497 +1,686 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, CheckCircle, Star, Users, Calendar, Award, CalendarDays, Phone, Mail, MapPin, Leaf, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { BookingModal } from '@/components/BookingModal';
+import emailjs from '@emailjs/browser';
+import { emailjsConfig } from '@/lib/emailjs-config';
+import { useToast } from '@/components/ui/use-toast';
 
-const HomePage = () => {
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+const IMG = '/images/home';
+const PHONE_DISPLAY = '07510 359770';
+const PHONE_TEL = 'tel:+447510359770';
+const EMAIL = 'groundcovergardencare@gmail.com';
 
-  const features = [
-    { icon: Sparkles, title: 'Premium Quality', description: 'Exceptional craftsmanship in every detail' },
-    { icon: Users, title: 'Expert Team', description: '15+ years of professional expertise' },
-    { icon: Calendar, title: 'Flexible Service', description: 'Tailored to your schedule' },
-    { icon: Award, title: 'Fully Insured', description: 'Complete protection & peace of mind' },
-  ];
+// The site uses HashRouter, so plain "#section" links would change the route.
+// Scroll to the section instead.
+const scrollTo = (id) => (e) => {
+  e.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
-  const portfolioItems = [
-    {
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_5169.jpeg',
-      title: 'Commercial',
-      description: 'Professional landscaping and outdoor solutions for businesses and public spaces.'
-    },
-    {
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1325.jpeg',
-      title: 'Domestic',
-      description: 'Year-round grounds and garden maintenance for pristine, safe environments.'
-    },
-    {
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/landscaping.jpg',
-      title: 'Landscaping',
-      description: 'Expert gardening, planting, and design for beautiful outdoor spaces.'
-    },
-  ];
+const Eyebrow = ({ children, light = false }) => (
+  <p
+    className={`m-0 mb-2.5 font-serif italic text-sm font-bold tracking-[0.18em] uppercase ${
+      light ? 'text-[#FFDD55]' : 'text-[#7A6C14]'
+    }`}
+  >
+    {children}
+  </p>
+);
 
-  // Real Google Reviews from customers
-  const googleReviews = [
-    {
-      id: 1,
-      name: 'Shaun Lewis',
-      location: 'Google Reviews',
-      rating: 5,
-      date: 'A year ago',
-      text: 'Very friendly service. All work was completed at a high quality. The team are perfectionists.',
-      verified: true,
-      reviewCount: '1 review • 21 photos',
-      initials: 'SL',
-      avatarColor: 'bg-blue-500'
-    },
-    {
-      id: 2,
-      name: 'James Graley',
-      location: 'Google Reviews',
-      rating: 5,
-      date: 'A year ago',
-      text: 'Great service highly recommended!',
-      verified: true,
-      reviewCount: '3 reviews',
-      initials: 'JG',
-      avatarColor: 'bg-green-500'
-    },
-    {
-      id: 3,
-      name: 'Ying Yin',
-      location: 'Google Reviews',
-      rating: 5,
-      date: '9 months ago',
-      text: 'Two trust-worthy and good-looking fellas saving a completely over-grown garden neglected by the tenants, showing care and respect to the plants. What more can you ask for?',
-      verified: true,
-      reviewCount: '25 reviews • 20 photos',
-      initials: 'YY',
-      avatarColor: 'bg-purple-500'
+const Check = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6A26" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none mt-1">
+    <path d="M4 12l5 5L20 6" />
+  </svg>
+);
+
+const CheckList = ({ items, className = '' }) => (
+  <ul className={`m-0 p-0 list-none flex flex-col gap-2 text-base ${className}`}>
+    {items.map((item) => (
+      <li key={item} className="flex gap-2.5">
+        <Check />
+        {item}
+      </li>
+    ))}
+  </ul>
+);
+
+const Icon = ({ size = 22, children }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#1E1F14" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+
+const IconTile = ({ size = 44, children }) => (
+  <span className="flex-none rounded-xl bg-[#FFDD55] flex items-center justify-center" style={{ width: size, height: size }}>
+    {children}
+  </span>
+);
+
+const icons = {
+  sprout: (
+    <>
+      <path d="M12 21V11" />
+      <path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z" />
+      <path d="M12 14c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z" />
+    </>
+  ),
+  house: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M5 21V10l7-5 7 5v11" />
+      <path d="M10 21v-6h4v6" />
+    </>
+  ),
+  flower: (
+    <>
+      <circle cx="12" cy="9" r="3" />
+      <path d="M12 6V3M12 15v6M9 9H6M18 9h-3M9.9 6.9 8 5M16 13l-1.9-1.9M14.1 6.9 16 5M8 13l1.9-1.9" />
+    </>
+  ),
+  school: (
+    <>
+      <path d="M3 10l9-5 9 5-9 5-9-5z" />
+      <path d="M7 12v5c3 2 7 2 10 0v-5" />
+    </>
+  ),
+  office: (
+    <>
+      <rect x="4" y="3" width="16" height="18" rx="1" />
+      <path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4" />
+    </>
+  ),
+  homes: (
+    <>
+      <path d="M3 21V9l5-4 5 4v12" />
+      <path d="M13 21V12l4-3 4 3v9" />
+      <path d="M3 21h18" />
+    </>
+  ),
+  grass: (
+    <>
+      <path d="M4 20h16" />
+      <path d="M6 20v-4M9 20v-6M12 20v-3M15 20v-7M18 20v-4" />
+    </>
+  ),
+  leaf: (
+    <>
+      <path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z" />
+      <path d="M5 19L13 11" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+      <path d="M9 12l2 2 4-4" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+};
+
+const stats = [
+  { value: '400,000 m²+', label: 'of grass maintained every year' },
+  { value: '12,000 m+', label: 'of native hedgerow planted and maintained' },
+  { value: '7,000+', label: 'plants in the town floral displays we manage every year' },
+];
+
+const clients = [
+  { src: 'client-meadfleet.png', alt: 'Meadfleet Open Space Management', basis: 'basis-[170px] grow', maxH: 56 },
+  { src: 'client-chepstow.png', alt: 'Chepstow Town Council', basis: 'basis-[300px] grow-[2]', maxH: 56 },
+  { src: 'client-magor-undy.png', alt: 'Magor with Undy Town Council', basis: 'basis-[300px] grow-[2]', maxH: 30 },
+  { src: 'client-eg-carter.png', alt: 'E G Carter & Co Ltd', basis: 'basis-[140px] grow', maxH: 60 },
+  { src: 'client-hml.png', alt: 'HML', basis: 'basis-[140px] grow', maxH: 40 },
+  { src: 'client-churchill.png', alt: 'Churchill Living', basis: 'basis-[120px] grow', maxH: 66 },
+];
+
+const audiences = [
+  { icon: 'sprout', title: 'Landscape contractors & housebuilders', text: 'Planting, hedgerow, turf and soft landscaping packages delivered to programme.' },
+  { icon: 'house', title: 'Management companies & developers', text: 'Open space on new-build estates, kept to schedule.' },
+  { icon: 'flower', title: 'Town & parish councils', text: 'Floral displays, planters and public green spaces.' },
+  { icon: 'school', title: 'Schools & academy trusts', text: 'Heavy work in the holidays, safe sites in term time.' },
+  { icon: 'office', title: 'Business parks & commercial', text: 'Offices, care homes, surgeries and retail frontages.' },
+  { icon: 'homes', title: 'Housing associations', text: 'Communal gardens and estate grounds.' },
+];
+
+const services = [
+  {
+    icon: (
+      <>
+        {icons.sprout}
+        <path d="M5 21h14" />
+      </>
+    ),
+    kicker: 'Bespoke projects & subcontract packages',
+    title: 'Landscape construction',
+    text: 'Bespoke landscaping, where we work alongside garden designers and our team of trusted trades to deliver and manage large-scale projects from start to handover. We also deliver soft landscaping packages for contractors and developers.',
+    items: [
+      'Bespoke schemes built with garden designers and trusted specialist trades',
+      'Native hedgerow and whip planting',
+      'Shrub, tree and border planting schemes',
+      'Turfing, seeding, fencing and boundaries',
+      'Patios and paths, plus stonework, lighting and resin with specialist partners',
+    ],
+  },
+  {
+    icon: icons.grass,
+    kicker: 'Year-round contracts',
+    title: 'Grounds maintenance',
+    text: 'Programmes priced per year, with a visit plan agreed at the start of the season and a named team leader for every site.',
+    items: [
+      'Grass cutting, strimming and edging',
+      'Hedge, shrub and bed maintenance',
+      'Floral displays and seasonal bedding',
+      'Weed and moss control by NPTC PA1 & PA6 certified operators',
+    ],
+  },
+  {
+    icon: icons.leaf,
+    kicker: 'One-off & seasonal',
+    title: 'Seasonal & reactive works',
+    text: 'One-off jobs for existing and new sites, booked in around your programme.',
+    items: [
+      'Winter cut-backs and hedge reductions',
+      'Site clearances and leaf clearance programmes',
+      'Pressure washing',
+      'Pre-handover tidy-ups for developers',
+    ],
+  },
+];
+
+const standards = [
+  {
+    icon: 'shield',
+    title: 'Safe and insured',
+    items: [
+      "Public and employer's liability insurance, certificates on request",
+      'Enhanced DBS checks for every team member',
+      'Site-specific risk assessments and method statements',
+      'NPTC PA1 & PA6 certified operators, COSHH assessments available',
+    ],
+  },
+  {
+    icon: 'clock',
+    title: 'Reliable and easy to deal with',
+    items: [
+      'A fixed visit plan agreed at the start of the season',
+      'A short report with photos after every visit',
+      'One point of contact, who answers the phone',
+      'Fixed prices, with no call-out charges or hidden extras',
+    ],
+  },
+  {
+    icon: 'leaf',
+    title: 'Wildlife-friendly practice',
+    items: [
+      'Hedges checked for nesting birds before any cutting',
+      'Native hedgerow planting that supports local wildlife',
+      'Targeted treatments only, using approved products',
+      'Green waste taken away for composting',
+    ],
+  },
+];
+
+const steps = [
+  'We meet on site to agree the scope, access and any no-go areas',
+  'You get a clear, fixed price and a visit or build programme',
+  'We share our risk assessment, DBS and insurance certificates',
+  'Work starts, with a short report and photos after every visit',
+];
+
+const workTypes = [
+  'Landscape contractor / subcontract package',
+  'Landscaping project',
+  'Housing development / estate maintenance',
+  'Council or public space',
+  'School',
+  'Business or commercial site',
+];
+
+const Placeholder = ({ children, className = '' }) => (
+  <div className={`bg-[#F4EFDC] flex items-center justify-center text-[#55554C] text-[15px] text-center p-4 box-border ${className}`}>
+    {children}
+  </div>
+);
+
+const WorkCard = ({ media, kicker, title, children }) => (
+  <article className="flex-[1_1_520px] min-w-0 bg-white border border-[#EBE5CD] rounded-[20px] overflow-hidden flex flex-col">
+    {media}
+    <div className="p-6 flex flex-col gap-2">
+      <p className="m-0 text-[13px] font-bold tracking-[0.1em] uppercase text-[#9A6510]">{kicker}</p>
+      <h3 className="m-0 text-[22px] font-bold tracking-[-0.02em] text-[#353D1C]">{title}</h3>
+      <p className="m-0 text-[#55554C]">{children}</p>
+    </div>
+  </article>
+);
+
+const Wave = ({ className = '', style, height = 90, top = false }) => (
+  <svg
+    viewBox={`0 0 1440 ${height}`}
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    className={`block w-full ${className}`}
+    style={style}
+  >
+    {top ? (
+      <g transform="translate(0 90) scale(1 -1)">
+        <path d="M0 45 C 360 13 720 71 1080 39 C 1260 22 1360 26 1440 19 L1440 90 L0 90 Z" fill="#5C6A26" />
+        <path d="M0 71 C 400 45 760 84 1100 61 C 1280 50 1380 53 1440 48 L1440 90 L0 90 Z" fill="#6F7D30" />
+      </g>
+    ) : (
+      <>
+        <path d="M0 70 C 360 20 720 110 1080 60 C 1260 35 1360 40 1440 30 L1440 140 L0 140 Z" fill="#5C6A26" />
+        <path d="M0 110 C 400 70 760 130 1100 95 C 1280 78 1380 82 1440 75 L1440 140 L0 140 Z" fill="#6F7D30" />
+      </>
+    )}
+  </svg>
+);
+
+const emptyForm = { name: '', organisation: '', contact: '', postcode: '', workType: workTypes[0], message: '' };
+
+const EnquiryForm = () => {
+  const { toast } = useToast();
+  const [form, setForm] = useState(emptyForm);
+  const [sending, setSending] = useState(false);
+
+  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    const isEmail = form.contact.includes('@');
+    try {
+      await emailjs.send(
+        emailjsConfig.serviceId,
+        emailjsConfig.contactTemplateId,
+        {
+          from_name: form.name,
+          from_email: isEmail ? form.contact : 'Not provided',
+          phone: isEmail ? 'Not provided' : form.contact,
+          service: form.workType,
+          location: form.postcode || 'Not specified',
+          project_budget: 'Not specified',
+          timeline: 'Not specified',
+          message: `Organisation: ${form.organisation || 'Not specified'}\n\n${form.message || 'No additional details provided'}`,
+          to_email: EMAIL,
+        },
+        emailjsConfig.publicKey
+      );
+      toast({ title: 'Enquiry sent', description: "Thanks, we'll be in touch to arrange a site visit." });
+      setForm(emptyForm);
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+      toast({
+        title: 'Error sending enquiry',
+        description: `Please try again or contact us directly at ${EMAIL}`,
+        variant: 'destructive',
+      });
+    } finally {
+      setSending(false);
     }
-  ];
+  };
+
+  const field = 'min-h-[46px] px-3 py-2.5 border border-[#D9D4B8] rounded-[10px] font-normal text-[#1E1F14] bg-white text-base';
+  const label = 'flex flex-col gap-1.5 text-sm font-semibold text-white';
 
   return (
-    <>
-      <div className="pt-16 overflow-x-hidden">
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#5B8B6B] via-[#7A5E3A] to-[#5B8B6B] pb-16 sm:pb-0">
-          <div className="absolute inset-0 z-0">
-            {/* Softer green overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#5B8B6B]/40 via-[#7A5E3A]/20 to-[#5B8B6B]/40 z-10"></div>
-            <img  
-              className="w-full h-full object-cover opacity-70" 
-              alt="Premium landscaping and garden design by GroundCover"
-              src="/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0497.jpeg"
-            />
-          </div>
-          
-          <div className="relative z-20 text-center text-white max-w-6xl mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="mb-12 sm:mb-8 mt-20 sm:mt-0"
-            >
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 mb-8 sm:mb-6">
-                <Leaf className="w-5 h-5 text-[#fedd55]" />
-                <span className="text-sm font-medium">Transforming outdoor spaces</span>
-              </div>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-              className="text-5xl md:text-8xl font-bold mb-8 leading-tight"
-            >
-              <span className="text-[#fedd55]">
-                Your Grounds
-              </span>
-              <br />
-              <span className="text-white">Maintenance Experts</span>
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-              className="text-xl md:text-2xl mb-12 text-gray-200 font-light max-w-3xl mx-auto leading-relaxed"
-            >
-              At Ground Cover, we specialise in reliable, year-round grounds maintenance for commercial clients. From business parks and schools to housing developments and retail spaces — we keep your grounds safe, tidy, and well-presented.
-            </motion.p>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-              className="flex flex-col sm:flex-row gap-6 justify-center"
-            >
-              <Button 
-                size="lg" 
-                onClick={() => setIsBookingModalOpen(true)}
-                className="bg-[#fedd55] hover:bg-[#fedd55] text-black font-semibold px-6 sm:px-10 py-6 text-base sm:text-lg rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300 border-0"
-              >
-                <span className="whitespace-nowrap">Get Free Consultation</span>
-                <CalendarDays className="ml-2 sm:ml-3 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
-              </Button>
-              
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white hover:text-[#5B8B6B] font-semibold px-6 sm:px-10 py-6 text-base sm:text-lg rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300"
-              >
-                <Phone className="mr-2 sm:mr-3 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
-                <span className="whitespace-nowrap">Call: +44 7510 359770</span>
-              </Button>
-            </motion.div>
-
-            {/* Quick Contact Strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
-              className="mt-16 flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center text-xs sm:text-sm"
-            >
-              <div className="flex items-center gap-2 text-gray-300 break-all">
-                <Mail className="w-4 h-4 flex-shrink-0" />
-                <span className="break-all">groundcovergardencare@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-2 text-gray-300">
-                <MapPin className="w-4 h-4 flex-shrink-0" />
-                <span>Bristol & South West</span>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Portfolio Showcase */}
-        <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-center mb-20"
-            >
-              <h2 className="text-5xl md:text-6xl font-bold text-[#5B8B6B] mb-6">
-                What We Do
-              </h2>
-              <p className="text-xl text-[#7A5E3A] max-w-3xl mx-auto leading-relaxed">
-                Every project showcases our commitment to excellence and attention to detail
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {portfolioItems.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="group relative overflow-hidden rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-2"
-                >
-                  <div className="aspect-[4/5] overflow-hidden">
-                    <img  
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                      alt={item.title}
-                      src={item.image}
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#5B8B6B]/90 via-[#5B8B6B]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-8 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
-                    <p className="text-gray-200 opacity-90">{item.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="text-center mt-16"
-            >
-              <Link to="/gallery">
-                <Button 
-                  size="lg" 
-                  className="bg-[#fedd55] hover:bg-[#fedd55] text-black font-semibold px-10 py-4 text-lg rounded-2xl shadow-xl transform hover:scale-105 transition-all duration-300"
-                >
-                  View Full Portfolio
-                  <ArrowRight className="ml-3 w-5 h-5" />
-                </Button>
-              </Link>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Company History & Commitment Section */}
-        <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-              >
-                <div className="inline-flex items-center gap-2 bg-[#5B8B6B]/10 rounded-full px-6 py-3 mb-6">
-                  <Users className="w-5 h-5 text-[#5B8B6B]" />
-                  <span className="text-sm font-medium text-[#5B8B6B]">Trusted Grounds Maintenance Experts</span>
-                </div>
-                <h2 className="text-5xl font-bold text-[#5B8B6B] mb-8">Our Foundation</h2>
-                <div className="space-y-6 text-lg text-[#7A5E3A] leading-relaxed">
-                  <p>
-                    Ground cover was established in 2020 by David Jones and Jack Fleming. Based in the heart of Bristol, our team is committed to delivering exceptional Landscaping & Maintenance services.
-                  </p>
-                  <div className="border-l-4 border-[#fedd55] pl-6 bg-[#fedd55]/5 py-4">
-                    <h3 className="text-2xl font-bold text-[#5B8B6B] mb-4">Our Commitment</h3>
-                    <p>
-                      Groundcover is dedicated to providing top Landscaping & Maintenance services that not just meets, but exceed our clients' expectations. We understand that every space is unique, and we approach each job with a keen eye for detail and a passion for creating stunning outdoor environments.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-              
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-                className="rounded-3xl overflow-hidden shadow-2xl"
-              >
-                <img 
-                  className="w-full h-auto object-cover"
-                  alt="David Jones and Jack Fleming - GroundCover founders"
-                  src="/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1011.jpg"
-                  loading="lazy"
-                />
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Google Reviews Section */}
-        <section className="py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-center mb-20"
-            >
-                              <div className="inline-flex items-center gap-2 bg-[#fedd55]/10 rounded-full px-6 py-3 mb-6">
-                  <Star className="w-5 h-5 text-[#fedd55] fill-current" />
-                <span className="text-sm font-medium text-[#5B8B6B]">5-Star Google Reviews</span>
-              </div>
-              <h2 className="text-5xl md:text-6xl font-bold text-[#5B8B6B] mb-6">
-                What Our Customers Say
-              </h2>
-              <p className="text-xl text-[#7A5E3A] max-w-3xl mx-auto leading-relaxed">
-                Don't just take our word for it - see what our satisfied customers have to say about our work
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {googleReviews.map((review, index) => (
-                <motion.div
-                  key={review.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-8 shadow-luxury hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
-                >
-                  {/* Google branding */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" className="w-6 h-6">
-                          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                          <path fill="#fedd55" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                        </svg>
-                      </div>
-                      <span className="text-sm font-medium text-gray-600">Google</span>
-                    </div>
-                    {review.verified && (
-                      <div className="flex items-center gap-1 text-xs text-[#5B8B6B] font-medium">
-                        <CheckCircle className="w-3 h-3 fill-current" />
-                        Verified
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Star rating */}
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(review.rating)].map((_, i) => (
-                                              <Star key={i} className="w-5 h-5 text-[#fedd55] fill-current" />
-                    ))}
-                  </div>
-
-                  {/* Review text */}
-                  <p className="text-[#7A5E3A] leading-relaxed mb-6 line-clamp-4">
-                    "{review.text}"
-                  </p>
-
-                  {/* Customer info */}
-                  <div className="border-t border-gray-100 pt-4">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className={`w-12 h-12 rounded-full ${review.avatarColor} flex items-center justify-center shadow-lg`}>
-                        <span className="text-white font-bold text-sm">{review.initials}</span>
-                      </div>
-                      <div className="flex-1">
-                        <div className="font-semibold text-[#5B8B6B] mb-1">{review.name}</div>
-                        <div className="text-xs text-gray-500">{review.reviewCount}</div>
-                      </div>
-                    </div>
-                    <div className="text-sm text-gray-500">{review.date}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Google Reviews CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="text-center mt-16"
-            >
-              <a 
-                href="https://www.google.com/search?q=groundcover+bristol&sca_esv=32f9ae821a1b1a5d&sxsrf=AE3TifP0MjA91bRXZ2aYPE1Zx_V-9W8nZA%3A1751355649753&ei=AZFjaP_dLe-khbIPtr22-Qs&ved=0ahUKEwi_4oOblJuOAxVvUkEAHbaeLb8Q4dUDCBA&uact=5&oq=groundcover+bristol&gs_lp=Egxnd3Mtd2l6LXNlcnAaAhgCIhNncm91bmRjb3ZlciBicmlzdG9sMgQQIxgnMgcQABiABBgNMgsQABiABBiGAxiKBTILEAAYgAQYhgMYigUyCxAAGIAEGIYDGIoFMgsQABiABBiGAxiKBTILEAAYgAQYhgMYigUyCBAAGKIEGIkFMggQABiiBBiJBTIIEAAYogQYiQVI3xJQsgRYoBBwAXgBkAEDmAHNAqABhQuqAQczLjAuMi4yuAEDyAEA-AEBmAIFoALLBMICBxAjGLADGCfCAgoQABiwAxjWBBhHwgINEAAYgAQYsAMYQxiKBcICChAAGIAEGEMYigXCAgoQABiABBgUGIcCwgIFEAAYgATCAggQABiABBiLA8ICChAuGIAEGBQYhwLCAgYQABgWGB6YAwCIBgGQBgqSBwUyLjIuMaAHzT2yBwUxLjIuMbgHrwTCBwUzLTMuMsgHUw&sclient=gws-wiz-serp#lrd=0x6fd7861ade6d7c0f:0x55fb7ba8bd4ced45,1,,,,"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-[#fedd55] text-black px-8 py-4 rounded-2xl font-semibold hover:bg-[#fedd55] transition-colors duration-300 cursor-pointer"
-              >
-                <Star className="w-5 h-5 fill-current" />
-                <span>Read All Reviews on Google</span>
-                <ArrowRight className="w-5 h-5" />
-              </a>
-              <p className="text-sm text-gray-500 mt-3">
-                Read all our genuine 5-star Google reviews
-              </p>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="py-24 bg-gradient-to-br from-[#5B8B6B] to-[#7A5E3A]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-center mb-20"
-            >
-              <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-                Why Choose GroundCover?
-              </h2>
-              <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                Professional excellence meets exceptional service in every project we deliver
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="text-center p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 transform hover:-translate-y-2 group"
-                >
-                  <div className="w-20 h-20 bg-gradient-to-br from-[#5B8B6B] to-[#7A5E3A] rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <feature.icon className="w-10 h-10 text-[#fedd55]" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-4">{feature.title}</h3>
-                  <p className="text-gray-300 leading-relaxed">{feature.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Contact CTA Section */}
-                  <section className="py-24 bg-gradient-to-br from-[#5B8B6B] to-[#7A5E3A] relative overflow-hidden">
-                          <div className="absolute inset-0 bg-[url('/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0775.jpeg')] bg-cover bg-center opacity-10"></div>
-          <div className="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-5xl md:text-6xl font-bold text-white mb-8">
-                Ready to Transform Your Space?
-              </h2>
-                              <p className="text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed">
-                Get your free consultation today and discover how we can create the outdoor space of your dreams
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                <a
-                  href="https://wa.me/447510359770"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex items-center justify-center bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full shadow-2xl transform hover:scale-110 transition-all duration-300 w-20 h-20"
-                  aria-label="Chat on WhatsApp"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" className="w-12 h-12">
-                    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.832 4.584 2.236 6.41L4.06 28.06a1 1 0 001.18 1.18l6.65-2.176A12.94 12.94 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.77 0-3.48-.38-5.01-1.1l-.36-.17-3.95 1.29 1.3-3.85-.18-.37A9.96 9.96 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.29-7.71c-.29-.15-1.71-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.34.21-.63.07-.29-.15-1.23-.45-2.34-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.54-.88-2.11-.23-.56-.47-.48-.64-.49-.16-.01-.36-.01-.56-.01-.19 0-.5.07-.76.36-.26.29-1 1-.99 2.43.01 1.43 1.03 2.81 1.18 3.01.15.19 2.03 3.1 4.93 4.23.69.3 1.23.48 1.65.61.69.22 1.32.19 1.81.12.55-.08 1.71-.7 1.95-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
-                  </svg>
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full opacity-0 group-hover:opacity-100 bg-black text-white text-xs rounded px-3 py-1 mt-2 pointer-events-none transition-opacity duration-200 whitespace-nowrap z-10">Chat on WhatsApp</span>
-                </a>
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  className="bg-transparent text-white border-white hover:bg-white hover:text-[#5B8B6B] font-bold px-10 py-6 text-lg rounded-2xl shadow-2xl transform hover:scale-105 transition-all duration-300"
-                >
-                  <Phone className="mr-3 w-6 h-6" />
-                  Call: +44 7510 359770
-                </Button>
-              </div>
-
-              <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
-                <div className="flex flex-col items-center">
-                  <Phone className="w-8 h-8 mb-3 text-[#fedd55]" />
-                  <h4 className="font-semibold text-lg mb-2">Phone</h4>
-                  <p className="text-white/80">+44 7510 359770</p>
-                </div>
-                <div className="flex flex-col items-center">
-                  <Mail className="w-8 h-8 mb-3 text-[#fedd55]" />
-                  <h4 className="font-semibold text-lg mb-2">Email</h4>
-                  <p className="text-white/80">groundcovergardencare@gmail.com</p>
-                </div>
-                <div className="flex flex-col items-center">
-                  <MapPin className="w-8 h-8 mb-3 text-[#fedd55]" />
-                  <h4 className="font-semibold text-lg mb-2">Service Area</h4>
-                  <p className="text-white/80">Bristol & South West</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      </div>
-
-      <BookingModal 
-        isOpen={isBookingModalOpen} 
-        setIsOpen={setIsBookingModalOpen} 
-      />
-    </>
+    <form
+      onSubmit={handleSubmit}
+      aria-label="Project or contract enquiry"
+      className="flex-[1_1_520px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-7 box-border flex flex-wrap gap-4 content-start"
+    >
+      <label className={`${label} flex-[1_1_220px]`}>
+        Name
+        <input name="name" type="text" required value={form.name} onChange={update} className={field} />
+      </label>
+      <label className={`${label} flex-[1_1_220px]`}>
+        Organisation
+        <input name="organisation" type="text" value={form.organisation} onChange={update} className={field} />
+      </label>
+      <label className={`${label} flex-[1_1_220px]`}>
+        Email or phone
+        <input name="contact" type="text" required value={form.contact} onChange={update} className={field} />
+      </label>
+      <label className={`${label} flex-[1_1_220px]`}>
+        Site postcode
+        <input name="postcode" type="text" value={form.postcode} onChange={update} className={field} />
+      </label>
+      <label className={`${label} basis-full`}>
+        Type of work
+        <select name="workType" value={form.workType} onChange={update} className={field}>
+          {workTypes.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </label>
+      <label className={`${label} basis-full`}>
+        What do you need?
+        <textarea name="message" rows={4} value={form.message} onChange={update} className={field} />
+      </label>
+      <button
+        type="submit"
+        disabled={sending}
+        className="bg-[#FFDD55] hover:bg-[#FFE57A] text-[#1E1F14] border-none px-7 py-3.5 rounded-[10px] font-bold min-h-[50px] cursor-pointer disabled:opacity-60 transition-colors"
+      >
+        {sending ? 'Sending…' : 'Send enquiry'}
+      </button>
+    </form>
   );
 };
+
+const navLink = 'no-underline text-[#353D1C] hover:text-[#5C6A26]';
+
+const HomePage = () => (
+  <div className="font-['Inter',system-ui,sans-serif] text-[#1E1F14] bg-white leading-[1.55] text-[17px]">
+    <Wave top height={90} className="h-20 bg-white" />
+
+    <header className="bg-white border-b border-[#EBE5CD]">
+      <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="#top" onClick={scrollTo('top')} className="flex items-center gap-3.5 no-underline text-[#1E1F14]">
+          <img src={`${IMG}/gc-logo.png`} alt="Ground Cover logo" className="w-[60px] h-[60px] block" />
+          <span className="flex flex-col gap-0.5">
+            <span className="font-bold text-lg tracking-[-0.01em]">Ground Cover Garden Care Ltd</span>
+            <span className="text-xs tracking-[0.14em] uppercase text-[#55554C]">Landscaping · Grounds maintenance</span>
+          </span>
+        </a>
+        <nav aria-label="Main" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px] font-medium">
+          <a href="#services" onClick={scrollTo('services')} className={navLink}>Services</a>
+          <a href="#work" onClick={scrollTo('work')} className={navLink}>Our work</a>
+          <a href="#standards" onClick={scrollTo('standards')} className={navLink}>Our standards</a>
+          <Link to="/gallery" className={navLink}>Gallery</Link>
+          <Link to="/about" className={navLink}>About</Link>
+          <a href="#contact" onClick={scrollTo('contact')} className={navLink}>Contact</a>
+          <a href={PHONE_TEL} className={`${navLink} font-semibold`}>{PHONE_DISPLAY}</a>
+          <a
+            href="#contact"
+            onClick={scrollTo('contact')}
+            className="no-underline bg-[#353D1C] hover:bg-[#4A5427] text-white px-5 py-3 rounded-[10px] font-semibold min-h-[44px] box-border inline-flex items-center transition-colors"
+          >
+            Get a quote
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    {/* Hero */}
+    <section id="top" className="bg-white">
+      <div className="max-w-[1200px] mx-auto px-6 pt-16 md:pt-[88px] pb-12 flex flex-col gap-11 items-center">
+        <div className="max-w-[880px] flex flex-col gap-[22px] items-center text-center">
+          <div className="w-24 h-1.5 bg-[#FFCC00]" />
+          <p className="m-0 text-[13px] font-bold tracking-[0.14em] uppercase text-[#7A6C14]">
+            Landscape construction · Grounds maintenance
+          </p>
+          <h1 className="m-0 text-[clamp(44px,7vw,80px)] leading-none tracking-[-0.04em] font-extrabold text-[#1E1F14]">
+            Building &amp; maintaining outdoor spaces
+          </h1>
+          <p className="m-0 text-[21px] text-[#5C6A26] font-medium">
+            Bristol · South Wales · Somerset · Gloucestershire · Wiltshire
+          </p>
+          <p className="m-0 max-w-[680px] text-[#55554C] text-[19px]">
+            From planting and soft landscaping on development sites to year-round maintenance contracts, we create outdoor
+            spaces and keep them at their best for landscape contractors, developers, councils and managing agents.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-1.5 justify-center">
+            <a
+              href="#contact"
+              onClick={scrollTo('contact')}
+              className="no-underline bg-[#353D1C] hover:bg-[#4A5427] text-white px-[26px] py-[15px] rounded-[10px] font-semibold min-h-[50px] box-border inline-flex items-center transition-colors"
+            >
+              Discuss a project or contract
+            </a>
+            <a
+              href="#work"
+              onClick={scrollTo('work')}
+              className="no-underline bg-[#FFDD55] hover:bg-[#FFE57A] text-[#1E1F14] px-[26px] py-[15px] rounded-[10px] font-semibold min-h-[50px] box-border inline-flex items-center transition-colors"
+            >
+              See our work
+            </a>
+          </div>
+        </div>
+        <img
+          src={`${IMG}/hero-play-area.jpg`}
+          alt="Ground Cover crew maintaining a play area on a residential development, with the branded Ground Cover van behind"
+          className="w-full h-[320px] md:h-[520px] object-cover rounded-[20px] block"
+          style={{ objectPosition: 'center 60%' }}
+        />
+      </div>
+      <div className="max-w-[1200px] mx-auto px-6 pb-[72px] flex flex-wrap gap-5">
+        {stats.map((s) => (
+          <div key={s.value} className="flex-[1_1_220px] bg-[#FDFBF3] border border-[#EBE5CD] rounded-[18px] p-6">
+            <div className="text-[clamp(32px,2.9vw,40px)] whitespace-nowrap font-extrabold tracking-[-0.03em] text-[#5C6A26]">{s.value}</div>
+            <div className="text-[15px] text-[#55554C]">{s.label}</div>
+          </div>
+        ))}
+        <div className="flex-[1_1_220px] bg-[#353D1C] rounded-[18px] p-6">
+          <div className="text-[40px] font-extrabold tracking-[-0.03em] text-[#FFDD55]">15+ years</div>
+          <div className="text-[15px] text-[#E9E6D2]">experience in the trade, with directors on every contract</div>
+        </div>
+      </div>
+    </section>
+
+    {/* Trusted by */}
+    <section aria-label="Clients" className="bg-[#FDFBF3] border-y border-[#EBE5CD]">
+      <div className="max-w-[1200px] mx-auto px-6 py-7 flex flex-wrap items-center gap-x-11 gap-y-4">
+        <p className="m-0 font-serif italic text-sm font-bold tracking-[0.18em] uppercase text-[#7A6C14]">Trusted by</p>
+        <ul className="basis-full m-0 p-0 list-none flex flex-wrap gap-3.5">
+          {clients.map((c) => (
+            <li key={c.alt} className={`${c.basis} shrink h-[88px] bg-white border border-[#EBE5CD] rounded-[14px] flex items-center justify-center px-[18px] py-3 box-border`}>
+              <img src={`${IMG}/${c.src}`} alt={c.alt} className="max-w-full object-contain block" style={{ maxHeight: c.maxH }} />
+            </li>
+          ))}
+          <li className="basis-[120px] grow shrink h-[88px] bg-white border border-[#EBE5CD] rounded-[14px] flex items-center justify-center px-[18px] py-3 box-border font-extrabold text-2xl tracking-[0.04em] text-[#353D1C]">
+            SIX
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    {/* Who we work for */}
+    <section className="max-w-[1200px] mx-auto px-6 pt-[88px] pb-8">
+      <Eyebrow>Who we work for</Eyebrow>
+      <h2 className="m-0 mb-3 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">Built right, and kept that way</h2>
+      <p className="m-0 mb-9 max-w-[680px] text-[#55554C]">
+        One accountable contractor for the landscape you build and the grounds you need looked after.
+      </p>
+      <div className="flex flex-wrap gap-4">
+        {audiences.map((a) => (
+          <div key={a.title} className="flex-[1_1_300px] bg-[#FDFBF3] border border-[#EBE5CD] rounded-[18px] p-6 flex flex-col gap-2.5">
+            <IconTile>
+              <Icon>{icons[a.icon]}</Icon>
+            </IconTile>
+            <h3 className="m-0 text-lg font-bold text-[#353D1C]">{a.title}</h3>
+            <p className="m-0 text-[15px] text-[#55554C]">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* Services */}
+    <section id="services" className="max-w-[1200px] mx-auto px-6 pt-16 pb-[88px] scroll-mt-4">
+      <Eyebrow>Services</Eyebrow>
+      <h2 className="m-0 mb-9 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">What we do</h2>
+      <div className="flex flex-col gap-[18px]">
+        {services.map((s) => (
+          <div key={s.title} className="border border-[#EBE5CD] rounded-[20px] p-7 flex flex-wrap gap-x-10 gap-y-6">
+            <div className="flex-[1_1_420px] min-w-0 flex gap-5">
+              <IconTile size={48}>
+                <Icon size={24}>{s.icon}</Icon>
+              </IconTile>
+              <div className="flex flex-col gap-2">
+                <p className="m-0 text-[13px] font-bold tracking-[0.1em] uppercase text-[#9A6510]">{s.kicker}</p>
+                <h3 className="m-0 text-2xl font-bold tracking-[-0.02em] text-[#353D1C]">{s.title}</h3>
+                <p className="m-0 text-[#55554C]">{s.text}</p>
+              </div>
+            </div>
+            <CheckList items={s.items} className="flex-[1_1_360px] min-w-0 text-[#1E1F14]" />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* Our work */}
+    <section id="work" className="bg-[#FDFBF3] border-y border-[#EBE5CD] scroll-mt-4">
+      <div className="max-w-[1200px] mx-auto px-6 py-[88px]">
+        <Eyebrow>Our work</Eyebrow>
+        <h2 className="m-0 mb-3 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">
+          Projects we've built and sites we look after
+        </h2>
+        <p className="m-0 mb-9 max-w-[680px] text-[#55554C]">A few of the clients and places we work for across the region.</p>
+        <div className="flex flex-wrap gap-6">
+          <WorkCard
+            kicker="Maintenance contract · Since 2024"
+            title="14 residential developments for Meadfleet"
+            media={
+              <div className="grid grid-cols-2 gap-[3px] bg-white">
+                <img src={`${IMG}/meadfleet-mowing.jpg`} alt="Freshly cut open space on a Meadfleet development, with a ride-on mower in the foreground and a crew member strimming along the fence" className="w-full h-[190px] object-cover block" />
+                <img src={`${IMG}/meadfleet-tree.jpg`} alt="Young tree with a neatly cut tree circle on a development open space, play area behind" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 70%' }} />
+                <img src={`${IMG}/meadfleet-van.jpg`} alt="Ride-on mower parked beside the branded Ground Cover van" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 35%' }} />
+                <img src={`${IMG}/meadfleet-tools.jpg`} alt="Strimmer and backpack blower used on site" className="w-full h-[190px] object-cover block" />
+              </div>
+            }
+          >
+            Fortnightly visits across Bristol, Weston-super-Mare, Cheddar, Glastonbury, Swindon and Cirencester: grass,
+            hedges, shrub beds and litter, delivered by a dedicated crew.
+          </WorkCard>
+
+          <WorkCard
+            kicker="Long-term contracts · Monmouthshire"
+            title="Floral displays for two town councils"
+            media={<Placeholder className="h-[260px]">[PHOTO: Chepstow or Magor with Undy floral displays]</Placeholder>}
+          >
+            Long-term contracts to plant and look after the town floral displays for Chepstow Town Council and Magor with
+            Undy Town Council.
+          </WorkCard>
+
+          <WorkCard
+            kicker="Landscaping project · Backwell, North Somerset"
+            title="Full garden landscaping, completed in 9 days"
+            media={
+              <div className="flex gap-0.5 h-[260px]">
+                <Placeholder className="flex-1">[BEFORE]</Placeholder>
+                <Placeholder className="flex-1">[AFTER]</Placeholder>
+              </div>
+            }
+          >
+            [One or two lines on what was built: e.g. patio, planting, turf, fencing.]
+          </WorkCard>
+
+          <WorkCard
+            kicker="Private client · Clifton, Bristol"
+            title="Front and rear landscaping in Clifton"
+            media={<Placeholder className="h-[260px]">[PHOTO: Clifton landscaping project]</Placeholder>}
+          >
+            Stone walling, planting, lighting, ironmongery and a resin-bound driveway, with specialist trades coordinated by
+            Ground Cover.
+          </WorkCard>
+        </div>
+      </div>
+    </section>
+
+    {/* Standards */}
+    <section id="standards" className="max-w-[1200px] mx-auto px-6 py-[88px] scroll-mt-4">
+      <Eyebrow>Our standards</Eyebrow>
+      <h2 className="m-0 mb-3 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">Safe, reliable and easy to deal with</h2>
+      <p className="m-0 mb-9 max-w-[680px] text-[#55554C]">
+        Everything your procurement checklist will ask for, and the way we work on every site.
+      </p>
+      <div className="flex flex-wrap gap-[18px]">
+        {standards.map((s) => (
+          <div key={s.title} className="flex-[1_1_340px] bg-[#FDFBF3] border border-[#EBE5CD] rounded-[20px] p-[26px] flex flex-col gap-3.5">
+            <IconTile>
+              <Icon>{icons[s.icon]}</Icon>
+            </IconTile>
+            <h3 className="m-0 text-[19px] font-bold text-[#353D1C]">{s.title}</h3>
+            <CheckList items={s.items} />
+          </div>
+        ))}
+      </div>
+      <div className="mt-[22px] bg-[#FFF4CC] rounded-[20px] px-7 py-6 flex flex-wrap gap-x-10 gap-y-3 items-center justify-between">
+        <p className="m-0 font-bold text-[#353D1C] text-lg">Documents available on request</p>
+        <p className="m-0 text-[#1E1F14] text-base">
+          Insurance certificates · DBS certificates · Risk assessments · COSHH assessments · References · [CHAS / SafeContractor]
+        </p>
+      </div>
+    </section>
+
+    {/* About */}
+    <section className="bg-[#FDFBF3] border-t border-[#EBE5CD]">
+      <div className="max-w-[1200px] mx-auto px-6 py-[88px] flex flex-wrap gap-12 items-center">
+        <Placeholder className="flex-[1_1_380px] min-w-0 h-80 rounded-[20px]">[PHOTO: Dave and Jack on site]</Placeholder>
+        <div className="flex-[1_1_480px] min-w-0 flex flex-col gap-4">
+          <Eyebrow>About us</Eyebrow>
+          <h2 className="m-0 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">Run by the people who do the work</h2>
+          <p className="m-0 text-[#55554C]">
+            Ground Cover is run by its directors, David Jones and Jack Fleming, with over 15 years' experience in the trade
+            between them. We still visit every site, so you always deal with someone who knows it and can make a decision.
+          </p>
+          <blockquote className="mt-2 mx-0 mb-0 px-[26px] py-[22px] bg-white border border-[#EBE5CD] border-l-4 border-l-[#FFCC00] rounded-[14px] text-[17px]">
+            <p className="m-0 mb-2">"[Short quote from a client, e.g. a development manager or town clerk]"</p>
+            <footer className="text-sm text-[#55554C]">[Name, role, organisation]</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    {/* Contact */}
+    <section id="contact" className="bg-[#353D1C] text-white relative overflow-hidden scroll-mt-4">
+      <div className="max-w-[1200px] mx-auto px-6 pt-[88px] pb-40 flex flex-wrap gap-7">
+        <div className="basis-full flex flex-wrap justify-between gap-6 items-start">
+          <div className="flex-[1_1_520px] min-w-0 flex flex-col gap-3">
+            <Eyebrow light>Get in touch</Eyebrow>
+            <h2 className="m-0 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold">Talk to us about a project or contract</h2>
+            <p className="m-0 text-[#E9E6D2] max-w-[620px]">
+              Tell us about your project or site and we'll arrange a visit and a fixed price.
+            </p>
+          </div>
+          <img src={`${IMG}/gc-logo.png`} alt="" className="w-[120px] h-[120px] block" />
+        </div>
+
+        <div className="flex-[1_1_360px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-7 flex flex-col gap-[18px]">
+          <h3 className="m-0 text-[19px] font-bold">What happens next</h3>
+          <ol className="m-0 p-0 list-none flex flex-col gap-3.5">
+            {steps.map((step, i) => (
+              <li key={step} className="flex gap-3.5 items-start">
+                <span className="flex-none w-[30px] h-[30px] rounded-full bg-[#FFDD55] text-[#1E1F14] font-bold text-sm flex items-center justify-center">
+                  {i + 1}
+                </span>
+                <span className="text-[#F2F0E4]">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="border-t border-[#5A6140] pt-[18px] flex flex-col gap-1">
+            <span className="text-sm text-[#FFDD55]">Phone</span>
+            <a href={PHONE_TEL} className="text-white font-semibold no-underline text-lg">{PHONE_DISPLAY}</a>
+            <span className="text-sm text-[#FFDD55] mt-2.5">Email</span>
+            <a href={`mailto:${EMAIL}`} className="text-white font-semibold no-underline break-all">{EMAIL}</a>
+            <span className="text-sm text-[#FFDD55] mt-2.5">Area</span>
+            <span className="text-[#F2F0E4]">Based in Chepstow, covering Bristol, South Wales and the South West</span>
+          </div>
+        </div>
+
+        <EnquiryForm />
+      </div>
+      <Wave height={140} className="absolute left-0 bottom-0 h-[140px]" />
+    </section>
+
+    <footer className="bg-[#6F7D30] text-white text-sm">
+      <div className="max-w-[1200px] mx-auto px-6 pt-2 pb-6 flex flex-wrap justify-between items-center gap-4">
+        <span className="flex items-center gap-2.5">
+          <img src={`${IMG}/gc-logo.png`} alt="" className="w-7 h-7 block" />
+          <span>
+            <strong>Ground Cover Garden Care Ltd</strong> · Registered in England &amp; Wales
+          </span>
+        </span>
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          <span>Chepstow · Bristol · South Wales · South West</span>
+          <Link to="/survey" className="text-white underline-offset-2 hover:underline">Customer survey</Link>
+        </span>
+      </div>
+      <div className="h-3 bg-[#FFCC00]" />
+    </footer>
+  </div>
+);
 
 export default HomePage;
