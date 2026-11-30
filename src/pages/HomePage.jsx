@@ -129,12 +129,12 @@ const stats = [
 ];
 
 const clients = [
-  { src: 'client-meadfleet.png', alt: 'Meadfleet Open Space Management', basis: 'basis-[170px] grow', maxH: 56 },
-  { src: 'client-chepstow.png', alt: 'Chepstow Town Council', basis: 'basis-[300px] grow-[2]', maxH: 56 },
-  { src: 'client-magor-undy.png', alt: 'Magor with Undy Town Council', basis: 'basis-[300px] grow-[2]', maxH: 30 },
-  { src: 'client-eg-carter.png', alt: 'E G Carter & Co Ltd', basis: 'basis-[140px] grow', maxH: 60 },
-  { src: 'client-hml.png', alt: 'HML', basis: 'basis-[140px] grow', maxH: 40 },
-  { src: 'client-churchill.png', alt: 'Churchill Living', basis: 'basis-[120px] grow', maxH: 66 },
+  { src: 'meadfleet', alt: 'Meadfleet Open Space Management', basis: 'basis-[170px] grow', maxH: 56 },
+  { src: 'chepstow', alt: 'Chepstow Town Council', basis: 'basis-[300px] grow-[2]', maxH: 56 },
+  { src: 'magor-undy', alt: 'Magor with Undy Town Council', basis: 'basis-[300px] grow-[2]', maxH: 30 },
+  { src: 'eg-carter', alt: 'E G Carter & Co Ltd', basis: 'basis-[140px] grow', maxH: 60 },
+  { src: 'hml', alt: 'HML', basis: 'basis-[140px] grow', maxH: 40 },
+  { src: 'churchill', alt: 'Churchill Living', basis: 'basis-[120px] grow', maxH: 66 },
 ];
 
 const audiences = [
@@ -504,7 +504,13 @@ const HomePage = () => {
         <ul className="basis-full m-0 p-0 list-none flex flex-wrap gap-3.5">
           {clients.map((c) => (
             <li key={c.alt} className={`${c.basis} shrink h-[88px] bg-white border border-[#EBE5CD] rounded-[14px] flex items-center justify-center px-[18px] py-3 box-border`}>
-              <img src={`${IMG}/${c.src}`} alt={c.alt} className="max-w-full object-contain block" style={{ maxHeight: c.maxH }} />
+              <img
+                src={`/images/clients/${c.src}@1x.png`}
+                srcSet={`/images/clients/${c.src}@1x.png 1x, /images/clients/${c.src}@2x.png 2x, /images/clients/${c.src}@3x.png 3x`}
+                alt={c.alt}
+                className="max-w-full w-auto object-contain block"
+                style={{ height: c.maxH }}
+              />
             </li>
           ))}
           <li className="basis-[120px] grow shrink h-[88px] bg-white border border-[#EBE5CD] rounded-[14px] flex items-center justify-center px-[18px] py-3 box-border font-extrabold text-2xl tracking-[0.04em] text-[#353D1C]">
@@ -571,10 +577,10 @@ const HomePage = () => {
             title="14 residential developments for Meadfleet"
             media={
               <div className="grid grid-cols-2 gap-[3px] bg-white">
-                <img src={`${IMG}/meadfleet-mowing.jpg`} alt="Freshly cut open space on a Meadfleet development, with a ride-on mower in the foreground and a crew member strimming along the fence" className="w-full h-[190px] object-cover block" />
-                <img src={`${IMG}/meadfleet-tree.jpg`} alt="Young tree with a neatly cut tree circle on a development open space, play area behind" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 70%' }} />
-                <img src={`${IMG}/meadfleet-van.jpg`} alt="Ride-on mower parked beside the branded Ground Cover van" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 35%' }} />
-                <img src={`${IMG}/meadfleet-tools.jpg`} alt="Strimmer and backpack blower used on site" className="w-full h-[190px] object-cover block" />
+                <img src={`${IMG}/work-planting.jpg`} alt="Two Ground Cover crew members planting a new shrub bed on a residential development open space" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 60%' }} />
+                <img src={`${IMG}/work-hedge.jpg`} alt="Crew member hand-trimming a photinia hedge" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center' }} />
+                <img src={`${IMG}/work-lavender.jpg`} alt="Lavender and white daisies in a maintained planting bed" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center' }} />
+                <img src={`${IMG}/work-pruning.jpg`} alt="Crew member in Ground Cover uniform pruning a young climber" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 40%' }} />
               </div>
             }
           >
