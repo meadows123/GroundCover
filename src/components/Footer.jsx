@@ -12,8 +12,9 @@ const Footer = () => {
             <div className="flex items-center">
               <div className="w-20 h-20 rounded-2xl overflow-hidden">
                 <img 
-                  src="/images/wetransfer_img_6702-jpeg_2025-07-01_0636/GroundCover-Trans-bigger.png" 
-                  alt="GroundCover Logo" 
+                  src="/images/logo/logo-80.png"
+                  srcSet="/images/logo/logo-80.png 1x, /images/logo/logo-160.png 2x, /images/logo/logo-240.png 3x"
+                  alt="GroundCover Logo"
                   className="w-full h-full object-contain"
                 />
               </div>

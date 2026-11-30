@@ -695,7 +695,12 @@ const HomePage = () => {
               Tell us about your project or site and we'll arrange a visit and a fixed price.
             </p>
           </div>
-          <img src={`${IMG}/gc-logo.png`} alt="" className="w-[120px] h-[120px] block" />
+          <img
+            src="/images/logo/logo-120.png"
+            srcSet="/images/logo/logo-120.png 1x, /images/logo/logo-240.png 2x, /images/logo/logo-360.png 3x"
+            alt=""
+            className="w-[120px] h-[120px] block"
+          />
         </div>
 
         <div className="flex-[1_1_360px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-7 flex flex-col gap-[18px]">

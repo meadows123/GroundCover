@@ -22,8 +22,11 @@ const Navigation = () => {
             <Link to="/" className="flex items-center">
               <div className="h-14 w-auto">
                 <img 
-                  src="/images/wetransfer_img_6702-jpeg_2025-07-01_0636/Thebiggestlogo.png" 
-                  alt="GroundCover Logo" 
+                  src="/images/logo/logo-56.png"
+                  srcSet="/images/logo/logo-56.png 1x, /images/logo/logo-112.png 2x, /images/logo/logo-168.png 3x"
+                  width="56"
+                  height="56"
+                  alt="GroundCover Logo"
                   className="h-full w-auto object-contain"
                 />
               </div>
