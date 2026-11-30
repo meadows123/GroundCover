@@ -381,14 +381,14 @@ const EnquiryForm = () => {
     }
   };
 
-  const field = 'min-h-[46px] px-3 py-2.5 border border-[#D9D4B8] rounded-[10px] font-normal text-[#1E1F14] bg-white text-base';
-  const label = 'flex flex-col gap-1.5 text-sm font-semibold text-white';
+  const field = 'w-full min-w-0 max-w-full box-border min-h-[46px] px-3 py-2.5 border border-[#D9D4B8] rounded-[10px] font-normal text-[#1E1F14] bg-white text-base';
+  const label = 'min-w-0 flex flex-col gap-1.5 text-sm font-semibold text-white';
 
   return (
     <form
       onSubmit={handleSubmit}
       aria-label="Project or contract enquiry"
-      className="flex-[1_1_520px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-7 box-border flex flex-wrap gap-4 content-start"
+      className="flex-[1_1_520px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-5 sm:p-7 box-border flex flex-wrap gap-4 content-start"
     >
       <label className={`${label} flex-[1_1_220px]`}>
         Name
@@ -546,8 +546,8 @@ const HomePage = () => {
       <h2 className="m-0 mb-9 text-[40px] leading-[1.1] tracking-[-0.03em] font-extrabold text-[#353D1C]">What we do</h2>
       <div className="flex flex-col gap-[18px]">
         {services.map((s) => (
-          <div key={s.title} className="border border-[#EBE5CD] rounded-[20px] p-7 flex flex-wrap gap-x-10 gap-y-6">
-            <div className="flex-[1_1_420px] min-w-0 flex gap-5">
+          <div key={s.title} className="border border-[#EBE5CD] rounded-[20px] p-5 sm:p-7 flex flex-wrap gap-x-10 gap-y-6">
+            <div className="flex-[1_1_420px] min-w-0 flex flex-col sm:flex-row gap-4 sm:gap-5">
               <IconTile size={48}>
                 <Icon size={24}>{s.icon}</Icon>
               </IconTile>
@@ -577,10 +577,10 @@ const HomePage = () => {
             title="14 residential developments for Meadfleet"
             media={
               <div className="grid grid-cols-2 gap-[3px] bg-white">
-                <img src={`${IMG}/work-planting.jpg`} alt="Two Ground Cover crew members planting a new shrub bed on a residential development open space" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 60%' }} />
-                <img src={`${IMG}/work-hedge.jpg`} alt="Crew member hand-trimming a photinia hedge" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center' }} />
-                <img src={`${IMG}/work-lavender.jpg`} alt="Lavender and white daisies in a maintained planting bed" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center' }} />
-                <img src={`${IMG}/work-pruning.jpg`} alt="Crew member in Ground Cover uniform pruning a young climber" className="w-full h-[190px] object-cover block" style={{ objectPosition: 'center 40%' }} />
+                <img src={`${IMG}/work-planting.jpg`} alt="Two Ground Cover crew members planting a new shrub bed on a residential development open space" className="w-full h-[130px] sm:h-[190px] object-cover block" style={{ objectPosition: 'center 60%' }} />
+                <img src={`${IMG}/work-hedge.jpg`} alt="Crew member hand-trimming a photinia hedge" className="w-full h-[130px] sm:h-[190px] object-cover block" style={{ objectPosition: 'center' }} />
+                <img src={`${IMG}/work-lavender.jpg`} alt="Lavender and white daisies in a maintained planting bed" className="w-full h-[130px] sm:h-[190px] object-cover block" style={{ objectPosition: 'center' }} />
+                <img src={`${IMG}/work-pruning.jpg`} alt="Crew member in Ground Cover uniform pruning a young climber" className="w-full h-[130px] sm:h-[190px] object-cover block" style={{ objectPosition: 'center 40%' }} />
               </div>
             }
           >
@@ -610,18 +610,18 @@ const HomePage = () => {
             kicker="Private client · Clifton, Bristol"
             title="Front and rear landscaping in Clifton"
             media={
-              <div className="grid grid-cols-2 gap-[3px] bg-white">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[3px] bg-white">
                 <img
                   src={`${IMG}/clifton-front.jpg`}
                   alt="New sandstone patio looking out over striped lawn and planted borders"
                   loading="lazy"
-                  className="w-full h-[260px] object-cover block"
+                  className="w-full h-[220px] sm:h-[260px] object-cover block"
                 />
                 <img
                   src={`${IMG}/clifton-rear.jpg`}
                   alt="Timber raised beds with lavender and grasses in front of slatted screening"
                   loading="lazy"
-                  className="w-full h-[260px] object-cover block"
+                  className="w-full h-[220px] sm:h-[260px] object-cover block"
                 />
               </div>
             }
@@ -698,7 +698,7 @@ const HomePage = () => {
 
     {/* Contact */}
     <section id="contact" className="bg-[#353D1C] text-white relative overflow-hidden scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-6 pt-[88px] pb-[88px] flex flex-wrap gap-7">
+      <div className="max-w-[1200px] mx-auto px-6 pt-16 sm:pt-[88px] pb-16 sm:pb-[88px] flex flex-wrap gap-5 sm:gap-7">
         <div className="basis-full flex flex-wrap justify-between gap-6 items-start">
           <div className="flex-[1_1_520px] min-w-0 flex flex-col gap-3">
             <Eyebrow light>Get in touch</Eyebrow>
@@ -711,11 +711,11 @@ const HomePage = () => {
             src="/images/logo/logo-120.png"
             srcSet="/images/logo/logo-120.png 1x, /images/logo/logo-240.png 2x, /images/logo/logo-360.png 3x"
             alt=""
-            className="w-[120px] h-[120px] block"
+            className="w-[88px] h-[88px] sm:w-[120px] sm:h-[120px] block"
           />
         </div>
 
-        <div className="flex-[1_1_360px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-7 flex flex-col gap-[18px]">
+        <div className="flex-[1_1_360px] min-w-0 bg-[#434A2C] border border-[#5A6140] rounded-[20px] p-5 sm:p-7 flex flex-col gap-[18px]">
           <h3 className="m-0 text-[19px] font-bold">What happens next</h3>
           <ol className="m-0 p-0 list-none flex flex-col gap-3.5">
             {steps.map((step, i) => (
@@ -731,7 +731,7 @@ const HomePage = () => {
             <span className="text-sm text-[#FFDD55]">Phone</span>
             <a href={PHONE_TEL} className="text-white font-semibold no-underline text-lg">{PHONE_DISPLAY}</a>
             <span className="text-sm text-[#FFDD55] mt-2.5">Email</span>
-            <a href={`mailto:${EMAIL}`} className="text-white font-semibold no-underline break-all">{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="text-white font-semibold no-underline text-[15px] sm:text-base [overflow-wrap:anywhere]">{EMAIL}</a>
             <span className="text-sm text-[#FFDD55] mt-2.5">Area</span>
             <span className="text-[#F2F0E4]">Based in Chepstow, covering Bristol, South Wales and the South West</span>
           </div>

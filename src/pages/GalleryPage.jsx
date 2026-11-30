@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Eye, ArrowRight, Sparkles, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 import { BookingModal } from '@/components/BookingModal';
 
 const GalleryPage = () => {
@@ -153,30 +152,6 @@ const GalleryPage = () => {
     { id: 1010, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1485.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
   ];
 
-  const featuredProjects = [
-    {
-      id: 1,
-      title: 'Elegant Chapel Revival',
-      beforeImage: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/before.jpg',
-      afterImage: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/after.jpg',
-      description: 'We revitalized the chapel\'s flower beds with structured borders, fresh soil, and seasonal planting.'
-    },
-    {
-      id: 2,
-      title: 'Planting Redefined',
-      beforeImage: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/before1.JPG',
-      afterImage: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/after1.JPG',
-      description: 'What was once overgrown and uneven is now a balanced mix of greenery and flowering structure.'
-    },
-    {
-      id: 3,
-      title: 'A Tidy Finish',
-      beforeImage: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/before2.jpg',
-      afterImage: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/after2.jpg',
-      description: 'We reshaped and pruned this unruly bush into a defined, well-maintained feature.'
-    }
-  ];
-
   const filteredImages = activeFilter === 'All' 
     ? portfolioProjects 
     : portfolioProjects.filter(project => project.category === activeFilter);
@@ -239,51 +214,6 @@ const GalleryPage = () => {
           >
             Explore our portfolio of stunning landscape transformations
           </motion.p>
-        </div>
-      </section>
-
-      {/* Featured Before & After Projects */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-20"
-          >
-            <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-6">
-              Transformation Stories
-            </h2>
-            <p className="text-xl text-[#7A5E3A] max-w-3xl mx-auto leading-relaxed">
-              Witness the remarkable transformations that showcase our expertise and vision
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {featuredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.2 }}
-                viewport={{ once: true }}
-                className="group bg-white rounded-3xl shadow-luxury overflow-hidden hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-2"
-              >
-                <div className="relative">
-                  <BeforeAfterSlider
-                    beforeImage={project.beforeImage}
-                    afterImage={project.afterImage}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#5B8B6B]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                </div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold text-[#5B8B6B] mb-3">{project.title}</h3>
-                  <p className="text-[#7A5E3A] leading-relaxed">{project.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
