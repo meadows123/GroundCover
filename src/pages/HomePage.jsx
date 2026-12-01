@@ -593,8 +593,8 @@ const HomePage = () => {
             title="Floral displays for two town councils"
             media={
               <img
-                src={`${IMG}/work-lavender.jpg`}
-                alt="Lavender and white daisies in a floral display maintained by Ground Cover"
+                src={`${IMG}/work-floral.jpg`}
+                alt="Yellow and white flowers in a floral display maintained by Ground Cover"
                 loading="lazy"
                 className="w-full h-[260px] object-cover block"
               />
@@ -689,8 +689,11 @@ const HomePage = () => {
             between them. We still visit every site, so you always deal with someone who knows it and can make a decision.
           </p>
           <blockquote className="mt-2 mx-0 mb-0 px-[26px] py-[22px] bg-white border border-[#EBE5CD] border-l-4 border-l-[#FFCC00] rounded-[14px] text-[17px]">
-            <p className="m-0 mb-2">"[Short quote from a client, e.g. a development manager or town clerk]"</p>
-            <footer className="text-sm text-[#55554C]">[Name, role, organisation]</footer>
+            <p className="m-0 mb-2">
+              "Jack, David and their team are a great bunch of guys. They work extremely hard and have a lot of knowledge
+              and experience in the industry. They have carried out some great work for me across a variety of landscapes."
+            </p>
+            <footer className="text-sm text-[#55554C]">George, Meadfleet Ltd</footer>
           </blockquote>
         </div>
       </div>
