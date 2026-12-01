@@ -36,14 +36,7 @@ const GalleryPage = () => {
       description: 'Sophisticated landscaping with structured plantings and modern features',
       location: 'Gloucester'
     },
-    {
-      id: 4,
-      category: 'Commerical',
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0775.jpeg',
-      title: 'Elegant Garden Renovation',
-      description: 'Traditional garden updated with contemporary design principles',
-      location: 'Cheltenham'
-    },
+    { id: 4, category: 'Commerical', image: '/images/gallery/IMG_0855.jpg', title: 'Development Grounds Care', description: 'Shrub beds and lawns kept neat on a residential development', location: '' },
     {
       id: 5,
       category: 'Landscaping',
@@ -52,14 +45,7 @@ const GalleryPage = () => {
       description: 'Premium block paving with decorative borders and lighting integration',
       location: 'Swindon'
     },
-    {
-      id: 6,
-      category: 'Grounds Maintenance',
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1183.jpeg',
-      title: 'Garden Maintenance Excellence',
-      description: 'Ongoing professional maintenance showcasing pristine results',
-      location: 'Bristol'
-    },
+    { id: 6, category: 'Grounds Maintenance', image: '/images/gallery/IMG_0863.jpg', title: 'Seasonal Leaf Clearance', description: 'Leaf clearance across lawns and beds through the autumn', location: '' },
     {
       id: 7,
       category: 'Landscaping',
@@ -92,22 +78,8 @@ const GalleryPage = () => {
       description: 'Complex terraced patio with retaining walls and integrated seating',
       location: 'Yeovil'
     },
-    {
-      id: 11,
-      category: 'Planting',
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_2860.jpeg',
-      title: 'Family Garden Transformation',
-      description: 'Functional yet beautiful family garden with play areas and relaxation zones',
-      location: 'Bridgwater'
-    },
-    {
-      id: 12,
-      category: 'Landscaping',
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_7434.jpeg',
-      title: 'Contemporary Landscape Design',
-      description: 'Cutting-edge design with innovative materials and techniques',
-      location: 'Plymouth'
-    },
+    { id: 11, category: 'Planting', image: '/images/gallery/IMG_1007.jpg', title: 'New Border Planting', description: 'Fresh shrub and perennial planting into prepared beds', location: '' },
+    { id: 12, category: 'Landscaping', image: '/images/gallery/IMG_1295.jpg', title: 'Patio, Lawn & Raised Borders', description: 'New sandstone patio, timber-edged borders and a freshly laid lawn', location: '' },
     {
       id: 13,
       category: 'Grounds Maintenance',
@@ -124,30 +96,16 @@ const GalleryPage = () => {
       description: 'Intimate garden space maximized for beauty and functionality',
       location: 'Clevedon'
     },
-    {
-      id: 15,
-      category: 'Landscaping',
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_7261.jpeg',
-      title: 'Luxury Outdoor Living Space',
-      description: 'Premium outdoor entertainment area with kitchen and dining facilities',
-      location: 'Portishead'
-    },
-    {
-      id: 16,
-      category: 'Commerical',
-      image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_6702.jpeg',
-      title: 'Corporate Headquarters Landscaping',
-      description: 'Professional corporate landscaping with year-round interest',
-      location: 'Bristol Business Park'
-    },
+    { id: 15, category: 'Landscaping', image: '/images/gallery/IMG_0903.jpg', title: 'Pergola & Patio Build', description: 'Timber pergola, raised beds and slatted screening over a new patio', location: '' },
+    { id: 16, category: 'Commerical', image: '/images/gallery/IMG_1130.jpg', title: 'Open Space Planting', description: 'Our crew planting new beds on a development open space', location: '' },
     { id: 1001, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1788.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
     { id: 1002, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1785.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
     { id: 1003, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1782.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
     { id: 1004, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1772.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
-    { id: 1005, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_2037.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
-    { id: 1006, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0818.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
-    { id: 1007, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0413.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
-    { id: 1008, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0420.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
+    { id: 1005, category: 'Planting', image: '/images/gallery/IMG_1062.jpg', title: 'Mixed Summer Border', description: 'Hydrangeas, perennials and shrubs in a mature planted border', location: '' },
+    { id: 1006, category: 'Landscaping', image: '/images/gallery/IMG_1269.jpg', title: 'Raised Beds & Espalier', description: 'Timber raised beds in front of trained espalier trees', location: '' },
+    { id: 1007, category: 'Planting', image: '/images/gallery/IMG_0214.jpg', title: 'Echinacea in Bloom', description: 'Seasonal colour from perennial planting', location: '' },
+    { id: 1008, category: 'Landscaping', image: '/images/gallery/IMG_0921.jpg', title: 'Planted Raised Beds', description: 'Raised timber beds planted with lavender, grasses and perennials', location: '' },
     { id: 1009, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_0496.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
     { id: 1010, category: 'Gallery', image: '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_1485.jpg', title: 'Gallery Photo', description: 'Project photo from our portfolio', location: '' },
   ];
