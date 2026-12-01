@@ -349,20 +349,29 @@ const EnquiryForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    const isEmail = form.contact.includes('@');
+    const contact = form.contact.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     try {
       await emailjs.send(
         emailjsConfig.serviceId,
         emailjsConfig.contactTemplateId,
         {
           from_name: form.name,
-          from_email: isEmail ? form.contact : 'Not provided',
-          phone: isEmail ? 'Not provided' : form.contact,
+          // EmailJS rejects the send if the reply-to address isn't a real email, so when the
+          // visitor only gives a phone number, replies go to our own inbox instead.
+          from_email: isEmail ? contact : EMAIL,
+          reply_to: isEmail ? contact : EMAIL,
+          phone: isEmail ? 'Not provided' : contact,
           service: form.workType,
           location: form.postcode || 'Not specified',
           project_budget: 'Not specified',
           timeline: 'Not specified',
-          message: `Organisation: ${form.organisation || 'Not specified'}\n\n${form.message || 'No additional details provided'}`,
+          message: [
+            `Organisation: ${form.organisation || 'Not specified'}`,
+            `Contact: ${contact}${isEmail ? '' : ' (phone - no email given)'}`,
+            '',
+            form.message || 'No additional details provided',
+          ].join('\n'),
           to_email: EMAIL,
         },
         emailjsConfig.publicKey
@@ -373,7 +382,7 @@ const EnquiryForm = () => {
       console.error('EmailJS Error:', error);
       toast({
         title: 'Error sending enquiry',
-        description: `Please try again or contact us directly at ${EMAIL}`,
+        description: `${error?.text || error?.message || 'Something went wrong'}. Please try again or contact us directly at ${EMAIL}`,
         variant: 'destructive',
       });
     } finally {

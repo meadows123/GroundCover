@@ -3,6 +3,10 @@ import { motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Eye, ArrowRight, Sparkles, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BookingModal } from '@/components/BookingModal';
+import GoogleReviews from '@/components/GoogleReviews';
+
+// Small copies for the grid (full-size photos are only loaded in the enlarged view).
+const thumb = (path, w) => `/images/gallery/thumbs/${path.split('/').pop().replace(/\.[^.]+$/, '')}-${w}.jpg`;
 
 const GalleryPage = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -175,6 +179,9 @@ const GalleryPage = () => {
         </div>
       </section>
 
+      {/* Google reviews */}
+      <GoogleReviews />
+
       {/* Portfolio Gallery */}
       <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -233,27 +240,19 @@ const GalleryPage = () => {
                   {/* Photo with artistic effects */}
                   <div className="relative overflow-hidden rounded-lg md:rounded-xl">
                     <img
-                      src={project.image}
+                      src={thumb(project.image, 400)}
+                      srcSet={`${thumb(project.image, 400)} 400w, ${thumb(project.image, 800)} 800w`}
                       alt={project.title}
-                      className="w-full h-auto object-cover group-hover:scale-110 transition-all duration-1000 filter contrast-110 saturate-110 group-hover:saturate-125 group-hover:contrast-125"
-                      style={{
-                        filter: 'contrast(1.1) saturate(1.05) brightness(1.02) sepia(0.05)',
-                      }}
+                      className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-1000"
                       loading="lazy"
                       decoding="async"
                       sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
                       onError={(e) => {
-                        console.error('Failed to load image:', project.image);
-                        e.target.src = '/images/wetransfer_img_6702-jpeg_2025-07-01_0636/IMG_5031.jpeg'; // Fallback image
-                      }}
-                    />
-                    
-                    {/* Film grain texture overlay */}
-                    <div 
-                      className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none"
-                      style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-                        backgroundSize: '180px 180px'
+                        // If the small copy is missing, fall back to the full-size photo (once).
+                        if (e.currentTarget.dataset.fallback) return;
+                        e.currentTarget.dataset.fallback = '1';
+                        e.currentTarget.srcset = '';
+                        e.currentTarget.src = project.image;
                       }}
                     />
                     

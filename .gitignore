@@ -1,3 +1,5 @@
 node_modules
 .env
 photo-originals-*/
+api/node_modules
+local.settings.json
