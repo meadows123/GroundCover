@@ -477,10 +477,10 @@ const HomePage = () => {
           </div>
         </div>
         <img
-          src={`${IMG}/hero-play-area.jpg`}
-          alt="Ground Cover crew maintaining a play area on a residential development, with the branded Ground Cover van behind"
+          src={`${IMG}/hero-development.jpg`}
+          alt="Ground Cover crew member clearing up beside newly planted beds on a residential development"
           className="w-full h-[320px] md:h-[520px] object-cover rounded-[20px] block"
-          style={{ objectPosition: 'center 60%' }}
+          style={{ objectPosition: '45% 55%' }}
         />
       </div>
       <div className="max-w-[1200px] mx-auto px-6 pb-[72px] flex flex-wrap gap-5">
