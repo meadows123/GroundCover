@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { emailjsConfig } from '@/lib/emailjs-config';
 import { useToast } from '@/components/ui/use-toast';
-import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 
 const IMG = '/images/home';
 const PHONE_DISPLAY = '07510 359770';
@@ -239,70 +238,6 @@ const workTypes = [
   'School',
   'Business or commercial site',
 ];
-
-// Same before/after pairs as the Gallery page.
-const transformations = [
-  {
-    title: 'Elegant Chapel Revival',
-    before: 'before.jpg',
-    after: 'after.jpg',
-    text: "We revitalised the chapel's flower beds with structured borders, fresh soil and seasonal planting.",
-  },
-  {
-    title: 'Planting Redefined',
-    before: 'before1.JPG',
-    after: 'after1.JPG',
-    text: 'What was once overgrown and uneven is now a balanced mix of greenery and flowering structure.',
-  },
-  {
-    title: 'A Tidy Finish',
-    before: 'before2.jpg',
-    after: 'after2.jpg',
-    text: 'We reshaped and pruned this unruly bush into a defined, well-maintained feature.',
-  },
-];
-
-const BeforeAfterCard = () => {
-  const [active, setActive] = useState(0);
-  const t = transformations[active];
-  const dir = '/images/wetransfer_img_6702-jpeg_2025-07-01_0636';
-  return (
-    <article className="flex-[1_1_520px] min-w-0 bg-white border border-[#EBE5CD] rounded-[20px] overflow-hidden flex flex-col">
-      <div className="[&_.before-after-slider]:rounded-none [&_.before-after-slider]:shadow-none [&_.before-after-container]:h-[260px] cursor-ew-resize">
-        <BeforeAfterSlider key={t.title} beforeImage={`${dir}/${t.before}`} afterImage={`${dir}/${t.after}`} />
-      </div>
-      <div className="p-6 flex flex-col gap-2">
-        <p className="m-0 text-[13px] font-bold tracking-[0.1em] uppercase text-[#9A6510]">Before &amp; after · Drag to compare</p>
-        <h3 className="m-0 text-[22px] font-bold tracking-[-0.02em] text-[#353D1C]">{t.title}</h3>
-        <p className="m-0 text-[#55554C]">{t.text}</p>
-        <div className="flex flex-wrap gap-2 mt-2" role="tablist" aria-label="Before and after projects">
-          {transformations.map((p, i) => (
-            <button
-              key={p.title}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              onClick={() => setActive(i)}
-              className={`px-3.5 py-2 rounded-full text-sm font-semibold border transition-colors ${
-                i === active
-                  ? 'bg-[#353D1C] text-white border-[#353D1C]'
-                  : 'bg-[#FDFBF3] text-[#353D1C] border-[#EBE5CD] hover:border-[#5C6A26]'
-              }`}
-            >
-              {p.title}
-            </button>
-          ))}
-        </div>
-      </div>
-    </article>
-  );
-};
-
-const Placeholder = ({ children, className = '' }) => (
-  <div className={`bg-[#F4EFDC] flex items-center justify-center text-[#55554C] text-[15px] text-center p-4 box-border ${className}`}>
-    {children}
-  </div>
-);
 
 const WorkCard = ({ media, kicker, title, children }) => (
   <article className="flex-[1_1_520px] min-w-0 bg-white border border-[#EBE5CD] rounded-[20px] overflow-hidden flex flex-col">
@@ -605,7 +540,7 @@ const HomePage = () => {
                 src={`${IMG}/work-floral.jpg`}
                 alt="Yellow and white flowers in a floral display maintained by Ground Cover"
                 loading="lazy"
-                className="w-full h-[260px] object-cover block"
+                className="w-full h-[260px] lg:h-[383px] object-cover block"
               />
             }
           >
@@ -613,7 +548,30 @@ const HomePage = () => {
             Undy Town Council.
           </WorkCard>
 
-          <BeforeAfterCard />
+          <WorkCard
+            kicker="Design & planting · Private gardens"
+            title="Gardens planted to thrive"
+            media={
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[3px] bg-white">
+                <img
+                  src={`${IMG}/garden-border.jpg`}
+                  alt="Sunny planted garden with hydrangeas, roses and layered borders leading to a garden room"
+                  loading="lazy"
+                  className="w-full h-[220px] sm:h-[260px] object-cover block"
+                />
+                <img
+                  src={`${IMG}/garden-courtyard.jpg`}
+                  alt="Bright courtyard garden with new timber decking, stone wall and slatted screening"
+                  loading="lazy"
+                  className="w-full h-[220px] sm:h-[260px] object-cover block"
+                  style={{ objectPosition: 'left center' }}
+                />
+              </div>
+            }
+          >
+            Layered borders, decking and patios, planned around how the garden is used and planted to look good from day
+            one and keep getting better every season.
+          </WorkCard>
 
           <WorkCard
             kicker="Private client · Clifton, Bristol"
