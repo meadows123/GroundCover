@@ -631,12 +631,14 @@ const HomePage = () => {
       <div className="max-w-[1200px] mx-auto px-6 py-[88px] flex flex-wrap gap-12 items-center">
         <div className="flex-[1_1_380px] min-w-0 grid grid-cols-2 gap-3">
           {[
-            { src: 'Dave.jpg', name: 'David Jones', alt: 'David Jones, director of Ground Cover' },
-            { src: 'Jack.jpg', name: 'Jack Fleming', alt: 'Jack Fleming, director of Ground Cover' },
+            { src: 'david', name: 'David Jones', alt: 'David Jones, director of Ground Cover' },
+            { src: 'jack', name: 'Jack Fleming', alt: 'Jack Fleming, director of Ground Cover' },
           ].map((p) => (
             <figure key={p.name} className="m-0 flex flex-col gap-2">
               <img
-                src={`/images/wetransfer_img_6702-jpeg_2025-07-01_0636/${p.src}`}
+                src={`/images/team/${p.src}-600.jpg`}
+                srcSet={`/images/team/${p.src}-400.jpg 400w, /images/team/${p.src}-600.jpg 600w, /images/team/${p.src}-900.jpg 900w`}
+                sizes="(min-width: 1100px) 260px, 50vw"
                 alt={p.alt}
                 loading="lazy"
                 className="w-full h-[300px] md:h-[360px] object-cover object-top rounded-[20px] block"
